@@ -82,7 +82,7 @@ suite.define(() => {
         await expect(input).toBeVisible();
         expect(await gateway.getRequests("memory.search")).toHaveLength(0);
         await search("  Ada  ");
-        await gateway.waitForRequest("memory.search", { match: { agentId: "main", query: "Ada" } });
+        await gateway.waitForRequest("memory.search", { match: { version: 2, agentId: "main", query: "Ada" } });
         await expect(memories).toContainText("5 results");
         await expect(memories).toContainText("hybrid search");
         const rows = memories.locator("article > button");

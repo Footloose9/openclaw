@@ -117,6 +117,7 @@ function MemoryMemories(props: MemoryMemoriesProps) {
     setOpenResultKey(null);
     const result = props.context
       .request<MemorySearchResponse>("memory.search", {
+        version: 2,
         query: normalizedQuery,
         agentId,
       })

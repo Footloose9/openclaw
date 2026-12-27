@@ -183,6 +183,17 @@ it("counts one result in the singular and names the search mode", async () => {
   await waitText("1 result · keyword search");
 });
 
+it("requests memory search with provider-runtime protocol version 2", async () => {
+  request.mockResolvedValue(searchResponse([]));
+  search("Ada");
+  await waitText("No memories matched");
+  expect(request).toHaveBeenCalledWith("memory.search", {
+    version: 2,
+    query: "Ada",
+    agentId: "main",
+  });
+});
+
 it("shares pending and loaded files across matches while keeping each row's highlight", async () => {
   const second = { ...result, startLine: 1, endLine: 1 };
   const third = { ...second, path: "memory/projects/Open Claw.md" };

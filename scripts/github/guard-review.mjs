@@ -426,6 +426,7 @@ export async function readGuardReview(previousReview) {
           throw new Error("SecOps membership requires the organization Members-read App token.");
         },
       };
+  const forkLocal = GITHUB_REPOSITORY !== "openclaw/openclaw";
   const pullRequest = await api.request(pullPath);
   if (previousReview) {
     // Diff counts may settle and merged reviews may finish across recovery.
@@ -472,6 +473,7 @@ export async function readGuardReview(previousReview) {
   review = {
     api,
     membershipApi,
+    forkLocal,
     owner,
     repo,
     event,
@@ -547,6 +549,9 @@ async function approverRole(guard, user, { author = false } = {}) {
   if (user?.type !== "User" || !user.login) {
     return null;
   }
+  if (guard.forkLocal && user.login === guard.owner) {
+    return "fork-owner";
+  }
   let permission;
   try {
     permission = await guard.api.request(
@@ -607,6 +612,9 @@ async function approverRole(guard, user, { author = false } = {}) {
           return "maintain";
         }
       }
+    }
+    if (guard.forkLocal) {
+      return null;
     }
     try {
       const membership = await guard.membershipApi.request(

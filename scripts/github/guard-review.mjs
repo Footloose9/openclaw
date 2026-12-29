@@ -1,4 +1,7 @@
-import { readFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { promisify } from "node:util";
 import {
   collectDependencyManifestChanges,
   dependencyDeclarationFields,
@@ -16,6 +19,9 @@ import {
   publishGuardStatus,
 } from "./guard-shared.mjs";
 import { loadSecurityReviewPolicy } from "./security-review-policy.mjs";
+
+const execFileAsync = promisify(execFile);
+const gitShaPattern = /^[a-f0-9]{40}$/u;
 
 const requestMarker = "<!-- openclaw:approval-request ";
 
@@ -255,22 +261,122 @@ export async function assertGuardUnchanged(guard, options) {
   });
 }
 
-async function readGuardFileSnapshot(review) {
-  const files = await review.api.paginate(`${review.pullPath}/files`);
-  const current = await assertGuardUnchanged(review, { allowFileCountChange: true });
-  const expected = review.pullRequest.changed_files;
-  if (files.length !== expected || current.changed_files !== expected) {
-    throw new GitHubDiffDataError(
-      `GitHub did not return a consistent, complete changed-file list (expected ${expected}, received ${files.length}, current count ${current.changed_files}).`,
-    );
+function repositoryCloneUrl(repository, fallbackFullName) {
+  const fullName = repository?.full_name ?? fallbackFullName;
+  if (typeof fullName !== "string" || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/u.test(fullName)) {
+    throw new GitHubDiffDataError("The pull request does not identify a valid Git repository.");
   }
-  // Main can advance (including a merge) without changing this review's inputs.
-  return {
-    pullRequest: { ...current, base: { ...current.base, sha: review.pullRequest.base.sha } },
-    files,
-  };
+  return "https://github.com/" + fullName + ".git";
 }
 
+async function runGit(args, cwd) {
+  try {
+    return await execFileAsync("git", args, {
+      cwd,
+      maxBuffer: 32 * 1024 * 1024,
+    });
+  } catch (error) {
+    throw new GitHubDiffDataError(
+      "Exact Git diff acquisition failed: " +
+        (error instanceof Error ? error.message : String(error)),
+      { cause: error },
+    );
+  }
+}
+
+function parseGitNameStatus(output) {
+  const tokens = output.split("\0");
+  if (tokens.at(-1) === "") {
+    tokens.pop();
+  }
+  const files = [];
+  for (let index = 0; index < tokens.length; ) {
+    const code = tokens[index++];
+    const kind = code?.[0];
+    const status = {
+      A: "added",
+      C: "copied",
+      D: "removed",
+      M: "modified",
+      R: "renamed",
+      T: "modified",
+      U: "modified",
+      X: "modified",
+      B: "modified",
+    }[kind];
+    if (!status) {
+      throw new GitHubDiffDataError("Git returned an unsupported diff status.");
+    }
+    const firstPath = tokens[index++];
+    if (typeof firstPath !== "string" || firstPath.length === 0) {
+      throw new GitHubDiffDataError("Git returned an invalid changed-file path.");
+    }
+    if (kind === "R" || kind === "C") {
+      const nextPath = tokens[index++];
+      if (typeof nextPath !== "string" || nextPath.length === 0) {
+        throw new GitHubDiffDataError("Git returned an invalid rename/copy destination.");
+      }
+      files.push({ filename: nextPath, previous_filename: firstPath, status });
+    } else {
+      files.push({ filename: firstPath, status });
+    }
+  }
+  return files;
+}
+
+async function readGuardFileSnapshot(review) {
+  const baseSha = review.pullRequest.base?.sha;
+  const headSha = review.pullRequest.head?.sha;
+  if (!gitShaPattern.test(baseSha ?? "") || !gitShaPattern.test(headSha ?? "")) {
+    throw new GitHubDiffDataError("The pull request does not expose exact base and head commits.");
+  }
+
+  const worktree = await mkdtemp(tmpdir() + "/openclaw-security-review-");
+  try {
+    await runGit(["init", "--quiet"], worktree);
+    await runGit(["remote", "add", "base", repositoryCloneUrl(review.pullRequest.base?.repo, review.event.repository?.full_name)], worktree);
+    await runGit(
+      ["fetch", "--no-tags", "--filter=blob:none", "--depth=1", "base", baseSha],
+      worktree,
+    );
+    await runGit(["remote", "add", "head", repositoryCloneUrl(review.pullRequest.head?.repo, review.event.repository?.full_name)], worktree);
+    await runGit(
+      ["fetch", "--no-tags", "--filter=blob:none", "--depth=1", "head", headSha],
+      worktree,
+    );
+
+    const baseObject = (await runGit(["rev-parse", baseSha + "^{commit}"], worktree)).stdout.trim();
+    const headObject = (await runGit(["rev-parse", headSha + "^{commit}"], worktree)).stdout.trim();
+    if (baseObject !== baseSha || headObject !== headSha) {
+      throw new GitHubDiffDataError("Git resolved a commit other than the requested base or head.");
+    }
+
+    const diff = await runGit(
+      ["diff", "--name-status", "-z", "--find-renames=50%", baseSha, headSha, "--"],
+      worktree,
+    );
+    const files = parseGitNameStatus(diff.stdout);
+    const current = await assertGuardUnchanged(review, { allowFileCountChange: true });
+    const expected = review.pullRequest.changed_files;
+    if (!Number.isSafeInteger(expected) || files.length !== expected || current.changed_files !== expected) {
+      throw new GitHubDiffDataError(
+        "Exact Git diff does not match GitHub's changed-file count (expected " +
+          expected +
+          ", received " +
+          files.length +
+          ", current count " +
+          current.changed_files +
+          ").",
+      );
+    }
+    return {
+      pullRequest: { ...current, base: { ...current.base, sha: review.pullRequest.base.sha } },
+      files,
+    };
+  } finally {
+    await rm(worktree, { recursive: true, force: true }).catch(() => {});
+  }
+}
 export async function readGuardReview(previousReview) {
   const { GITHUB_TOKEN, GITHUB_EVENT_PATH, GITHUB_REPOSITORY, GITHUB_RUN_ID } = process.env;
   if (!GITHUB_TOKEN || !GITHUB_EVENT_PATH || !GITHUB_REPOSITORY) {

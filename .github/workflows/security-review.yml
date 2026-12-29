@@ -225,6 +225,7 @@ jobs:
 
       - name: Create organization membership token
         id: membership-token
+        if: github.repository == 'openclaw/openclaw'
         continue-on-error: true
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
@@ -234,7 +235,7 @@ jobs:
 
       - name: Create fallback organization membership token
         id: membership-token-fallback
-        if: steps.membership-token.outcome == 'failure'
+        if: github.repository == 'openclaw/openclaw' && steps.membership-token.outcome == 'failure'
         continue-on-error: true
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
@@ -286,7 +287,7 @@ jobs:
 
       - name: Create autoscrub app token
         id: app-token
-        if: github.event_name == 'pull_request_target' && github.event.action != 'closed' && matrix.pr == github.event.pull_request.number && steps.detect.outputs.autoscrub == 'true'
+        if: github.repository == 'openclaw/openclaw' && github.event_name == 'pull_request_target' && github.event.action != 'closed' && matrix.pr == github.event.pull_request.number && steps.detect.outputs.autoscrub == 'true'
         continue-on-error: true
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
@@ -298,7 +299,7 @@ jobs:
 
       - name: Create fallback autoscrub app token
         id: app-token-fallback
-        if: github.event_name == 'pull_request_target' && github.event.action != 'closed' && matrix.pr == github.event.pull_request.number && steps.detect.outputs.autoscrub == 'true' && steps.app-token.outcome == 'failure'
+        if: github.repository == 'openclaw/openclaw' && github.event_name == 'pull_request_target' && github.event.action != 'closed' && matrix.pr == github.event.pull_request.number && steps.detect.outputs.autoscrub == 'true' && steps.app-token.outcome == 'failure'
         continue-on-error: true
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
@@ -309,7 +310,7 @@ jobs:
           permission-contents: write
 
       - name: Remove package lockfile changes
-        if: github.event_name == 'pull_request_target' && github.event.action != 'closed' && matrix.pr == github.event.pull_request.number && steps.detect.outputs.autoscrub == 'true'
+        if: github.repository == 'openclaw/openclaw' && github.event_name == 'pull_request_target' && github.event.action != 'closed' && matrix.pr == github.event.pull_request.number && steps.detect.outputs.autoscrub == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           OPENCLAW_DEPENDENCY_GUARD_AUTOSCRUB_TOKEN: ${{ steps.app-token.outputs.token || steps.app-token-fallback.outputs.token }}
@@ -336,6 +337,7 @@ jobs:
         if: always()
         env:
           REPOSITORY: ${{ github.repository }}
+          REPOSITORY_MODE: ${{ github.repository == 'openclaw/openclaw' && 'upstream' || 'fork' }}
           PR_NUMBER: ${{ matrix.pr }}
           HEAD_SHA: ${{ matrix.head }}
           RUN_ID: ${{ github.run_id }}
@@ -351,6 +353,7 @@ jobs:
           jq -n \
             --arg schema "openclaw.security-review-receipt.v2" \
             --arg repository "$REPOSITORY" \
+            --arg mode "$REPOSITORY_MODE" \
             --arg pr "$PR_NUMBER" \
             --arg head "$HEAD_SHA" \
             --arg run "$RUN_ID" \
@@ -363,6 +366,7 @@ jobs:
             '{
               schema_version: $schema,
               repository: $repository,
+              repository_mode: $mode,
               pull_request: ($pr | tonumber),
               head_sha: $head,
               workflow_run_id: ($run | tonumber),
@@ -371,7 +375,9 @@ jobs:
               credentials: {primary_membership: $primary, fallback_membership: $fallback},
               stages: {runtime: $runtime, detect: $detect, enforce: $enforce},
               disposition: (
-                if $primary == "failure" and $fallback == "failure"
+                if $mode == "fork"
+                then "fork_local_review"
+                elif $primary == "failure" and $fallback == "failure"
                 then "blocked_missing_credential"
                 elif $enforce == "success"
                 then "completed"

@@ -335,16 +335,16 @@ jobs:
       - name: Emit deterministic security-review receipt
         if: always()
         env:
-          REPOSITORY: \${{ github.repository }}
-          PR_NUMBER: \${{ matrix.pr }}
-          HEAD_SHA: \${{ matrix.head }}
-          RUN_ID: \${{ github.run_id }}
-          RUN_ATTEMPT: \${{ github.run_attempt }}
-          PRIMARY_CREDENTIAL: \${{ steps.membership-token.outcome }}
-          FALLBACK_CREDENTIAL: \${{ steps.membership-token-fallback.outcome }}
-          RUNTIME_STAGE: \${{ steps.runtime.outcome }}
-          DETECT_STAGE: \${{ steps.detect.outcome }}
-          ENFORCE_STAGE: \${{ steps.enforce.outcome }}
+          REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ matrix.pr }}
+          HEAD_SHA: ${{ matrix.head }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          PRIMARY_CREDENTIAL: ${{ steps.membership-token.outcome }}
+          FALLBACK_CREDENTIAL: ${{ steps.membership-token-fallback.outcome }}
+          RUNTIME_STAGE: ${{ steps.runtime.outcome }}
+          DETECT_STAGE: ${{ steps.detect.outcome }}
+          ENFORCE_STAGE: ${{ steps.enforce.outcome }}
         run: |
           set -euo pipefail
           mkdir -p security-review-receipt
@@ -383,7 +383,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
-          name: security-review-receipt-\${{ matrix.pr }}-\${{ matrix.head }}
+          name: security-review-receipt-${{ matrix.pr }}-${{ matrix.head }}
           path: security-review-receipt/receipt.json
           if-no-files-found: error
           retention-days: 90

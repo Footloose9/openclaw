@@ -1,0 +1,56 @@
+name: Public Integrity publication
+run-name: Public Integrity publication ${{ inputs.dispatch_id || github.sha }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      dispatch_id:
+        required: false
+        type: string
+      package_revision:
+        required: false
+        type: string
+      expected_revision:
+        required: false
+        type: string
+  push:
+    branches: ["main"]
+    paths: [".github/workflows/portfolio-publication.yml"]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Bind exact execution identity
+        env:
+          DISPATCH_ID: ${{ inputs.dispatch_id }}
+          PACKAGE_REVISION: ${{ inputs.package_revision }}
+          EXPECTED_REVISION: ${{ inputs.expected_revision }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$DISPATCH_ID" ]]; then
+            [[ "$DISPATCH_ID" =~ ^[0-9a-f]{64}$ ]]
+            [[ "$PACKAGE_REVISION" =~ ^[0-9a-f]{40}$ ]]
+            test "$EXPECTED_REVISION" = "$GITHUB_SHA"
+          fi
+          jq -n             --arg dispatch_id "$DISPATCH_ID"             --arg package_revision "$PACKAGE_REVISION"             --arg expected_revision "$EXPECTED_REVISION"             --arg repository "$GITHUB_REPOSITORY"             --arg revision "$GITHUB_SHA"             --arg run "$GITHUB_RUN_ID"             --arg attempt "$GITHUB_RUN_ATTEMPT"             '{
+              schema: "public-integrity.workflow-receipt.v1",
+              repository: $repository,
+              dispatch_id: $dispatch_id,
+              package_revision: $package_revision,
+              expected_revision: $expected_revision,
+              head_sha: $revision,
+              run_id: ($run | tonumber),
+              run_attempt: ($attempt | tonumber),
+              status: "completed"
+            }' > "$RUNNER_TEMP/public-integrity-receipt.json"
+      - name: Retain execution receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-integrity-receipt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-integrity-receipt.json
+          if-no-files-found: error

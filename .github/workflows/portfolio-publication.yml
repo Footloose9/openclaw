@@ -1,5 +1,5 @@
 name: Public Integrity publication
-run-name: Public Integrity publication ${{ inputs.dispatch_id || github.sha }}
+run-name: Portfolio publication ${{ inputs.dispatch_id || github.sha }}
 
 on:
   workflow_dispatch:

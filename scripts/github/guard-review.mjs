@@ -334,12 +334,18 @@ async function readGuardFileSnapshot(review) {
   const worktree = await mkdtemp(tmpdir() + "/openclaw-security-review-");
   try {
     await runGit(["init", "--quiet"], worktree);
-    await runGit(["remote", "add", "base", repositoryCloneUrl(review.pullRequest.base?.repo, review.event.repository?.full_name)], worktree);
+    await runGit(
+      ["remote", "add", "base", repositoryCloneUrl(review.pullRequest.base?.repo, review.event.repository?.full_name)],
+      worktree,
+    );
     await runGit(
       ["fetch", "--no-tags", "--filter=blob:none", "--depth=1", "base", baseSha],
       worktree,
     );
-    await runGit(["remote", "add", "head", repositoryCloneUrl(review.pullRequest.head?.repo, review.event.repository?.full_name)], worktree);
+    await runGit(
+      ["remote", "add", "head", repositoryCloneUrl(review.pullRequest.head?.repo, review.event.repository?.full_name)],
+      worktree,
+    );
     await runGit(
       ["fetch", "--no-tags", "--filter=blob:none", "--depth=1", "head", headSha],
       worktree,
@@ -358,7 +364,11 @@ async function readGuardFileSnapshot(review) {
     const files = parseGitNameStatus(diff.stdout);
     const current = await assertGuardUnchanged(review, { allowFileCountChange: true });
     const expected = review.pullRequest.changed_files;
-    if (!Number.isSafeInteger(expected) || files.length !== expected || current.changed_files !== expected) {
+    if (
+      !Number.isSafeInteger(expected) ||
+      files.length !== expected ||
+      current.changed_files !== expected
+    ) {
       throw new GitHubDiffDataError(
         "Exact Git diff does not match GitHub's changed-file count (expected " +
           expected +

@@ -122,7 +122,7 @@ jobs:
     steps:
       - name: Require maintainer-level repository access
         id: permission
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@v9.0.0
         env:
           CALLER_WORKFLOW_REF: ${{ github.workflow_ref }}
           JOB_CONTEXT: ${{ toJSON(job) }}
@@ -174,7 +174,7 @@ jobs:
       workflow_sha: ${{ steps.workflow.outputs.workflow_sha }}
     steps:
       - name: Setup supported Node runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: "24.24.0"
           package-manager-cache: false
@@ -216,7 +216,7 @@ jobs:
         uses: openclaw/openclaw/.github/actions/git-owner@88095dc00eef288c3829909d4dc64a9e249fa7ef
 
       - name: Checkout selected ref
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           ref: ${{ inputs.ref }}
@@ -324,7 +324,7 @@ jobs:
       # direct dispatches, this makes the trusted caller boundary visible to static analysis.
       - &require_authorized_qa_actor
         name: Require authorized workflow actor
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@v9.0.0
         env:
           CALLER_WORKFLOW_REF: ${{ github.workflow_ref }}
           JOB_CONTEXT: ${{ toJSON(job) }}
@@ -364,7 +364,7 @@ jobs:
 
       - &checkout_trusted_qa_harness
         name: Checkout trusted QA harness
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           repository: openclaw/openclaw
           ref: main
@@ -387,7 +387,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_WORKFLOW_SHA"
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: off
           node-version: ${{ env.NODE_VERSION }}
@@ -502,7 +502,7 @@ jobs:
       - *restore_trusted_qa_harness
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: off
           node-version: ${{ env.NODE_VERSION }}
@@ -719,7 +719,7 @@ jobs:
 
       - name: Upload QA profile shard evidence
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: qa-profile-evidence-shard-${{ matrix.id }}-${{ needs.validate_selected_ref.outputs.selected_revision }}
           path: ${{ steps.run_profile.outputs.output_dir }}
@@ -754,7 +754,7 @@ jobs:
       - *restore_trusted_qa_harness
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: off
           node-version: ${{ env.NODE_VERSION }}
@@ -797,7 +797,7 @@ jobs:
 
       - name: Download QA profile shard evidence
         id: download_shards
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           pattern: qa-profile-evidence-shard-*-${{ needs.validate_selected_ref.outputs.selected_revision }}
           path: selected/.artifacts/qa-profile-shards
@@ -943,7 +943,7 @@ jobs:
         id: upload_diagnostics
         if: always()
         continue-on-error: true
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: qa-profile-diagnostics-${{ needs.plan_qa_profile.outputs.profile }}-${{ needs.validate_selected_ref.outputs.selected_revision }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ github.workspace }}/selected/.artifacts/qa-e2e/profile-${{ needs.plan_qa_profile.outputs.profile }}-${{ github.run_id }}-${{ github.run_attempt }}/qa-profile-run-status.json
@@ -956,7 +956,7 @@ jobs:
 
       - name: Upload QA profile evidence
         if: always() && steps.evidence.outcome == 'success'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: qa-profile-evidence-${{ needs.plan_qa_profile.outputs.profile }}-${{ needs.validate_selected_ref.outputs.selected_revision }}
           path: ${{ steps.aggregate.outputs.output_dir }}

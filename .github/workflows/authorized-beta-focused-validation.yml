@@ -46,14 +46,14 @@ jobs:
           }
 
       - name: Checkout trusted tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
           fetch-depth: 1
           persist-credentials: false
 
       - name: Checkout frozen candidate
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: 3fbe94065c2b94f4c08acb6742a69938bf408d94
           path: candidate
@@ -61,7 +61,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}
@@ -82,12 +82,12 @@ jobs:
             --producer-workflow-sha "${GITHUB_SHA}"
 
       - name: Attest focused evidence
-        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        uses: actions/attest@v4.2.2
         with:
           subject-path: ${{ runner.temp }}/authorized-beta-focused/evidence.json
 
       - name: Upload focused evidence
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: authorized-beta-focused-v1-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/authorized-beta-focused/evidence.json

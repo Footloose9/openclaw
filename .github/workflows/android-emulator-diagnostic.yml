@@ -40,7 +40,7 @@ jobs:
           fi
 
       - name: Checkout trusted Android tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           fetch-depth: 1
@@ -49,7 +49,7 @@ jobs:
           path: .mobile-release-tooling
 
       - name: Checkout exact target
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.target_sha }}
           fetch-depth: 1
@@ -136,7 +136,7 @@ jobs:
 
       - name: Checkout screenshot source
         if: inputs.operation == 'screenshots'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           # Execute only the revision selected for this workflow, never a separate input revision.
           ref: ${{ github.workflow_sha }}
@@ -154,7 +154,7 @@ jobs:
           git status --short --branch
 
       - name: Checkout trusted Android tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           fetch-depth: 1
@@ -166,7 +166,7 @@ jobs:
 
       - name: Setup screenshot Node environment
         if: inputs.operation == 'screenshots'
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: off
           install-bun: "true"
@@ -691,7 +691,7 @@ jobs:
 
       - name: Upload screenshot diagnostics
         if: always() && inputs.operation == 'screenshots'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: android-screenshot-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -708,7 +708,7 @@ jobs:
 
       - name: Upload Android emulator diagnostic
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: android-emulator-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/android-emulator-diagnostic

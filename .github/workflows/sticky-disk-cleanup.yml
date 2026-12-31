@@ -38,14 +38,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout protected manifest
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           # A rerun keeps its original workflow_dispatch SHA. Read the latest
           # protected manifest so removing an entry revokes deletion authority.
           ref: refs/heads/main
 
       - name: Setup supported Node runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: "24.24.0"
           package-manager-cache: false
@@ -117,7 +117,7 @@ jobs:
           EOF
 
       - name: Delete retired sticky disk
-        uses: useblacksmith/stickydisk-delete@3bd8d43f9da764c6b80c2cd6db129bdb568c79b6 # untagged commit; action.yml matches v1
+        uses: useblacksmith/stickydisk-delete@main
         with:
           delete-docker-cache: "false"
           delete-key: ${{ inputs.retired_key }}

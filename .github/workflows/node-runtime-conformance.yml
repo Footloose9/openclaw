@@ -81,14 +81,14 @@ jobs:
     steps:
       - name: Checkout scheduled admission
         if: github.event_name == 'schedule'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           sparse-checkout: .github/actions/detect-scheduled-changes
           persist-credentials: false
       - name: Detect scheduled TypeScript input changes
         if: github.event_name == 'schedule'
         id: scope
-        uses: ./.github/actions/detect-scheduled-changes
+        uses: $/.github/actions/detect-scheduled-changes
         with:
           proof-jobs: TypeScript contracts
           # Reuse is stricter than event admission: include transitive source and tool inputs.
@@ -117,7 +117,7 @@ jobs:
       - name: Detect scheduled Rust input changes
         if: github.event_name == 'schedule'
         id: rust_scope
-        uses: ./.github/actions/detect-scheduled-changes
+        uses: $/.github/actions/detect-scheduled-changes
         with:
           proof-jobs: Rust workspace
           # Cargo consumes protocol versions and shared fixtures without a Node setup.
@@ -138,7 +138,7 @@ jobs:
       - name: Select pull request contract owners
         if: github.event_name == 'pull_request'
         id: pr_scope
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@v9.0.0
         env:
           TYPESCRIPT_INPUTS: *typescript_inputs
           RUST_INPUTS: *rust_inputs
@@ -192,7 +192,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
           fetch-tags: false
@@ -200,7 +200,7 @@ jobs:
           submodules: false
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           dependency-cache: "true"
@@ -220,7 +220,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
           fetch-tags: false
@@ -231,7 +231,7 @@ jobs:
         run: rustup toolchain install 1.99.0 --profile minimal --component clippy,rustfmt
 
       - name: Cache Cargo
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        uses: Swatinem/rust-cache@v2.9.3
         with:
           # Keep reusable dependencies, not stale workspace binaries or incremental state.
           prefix-key: node-runtime

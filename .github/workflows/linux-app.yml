@@ -59,7 +59,7 @@ jobs:
       actions: read
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
           fetch-tags: false
@@ -111,7 +111,7 @@ jobs:
         run: rustup toolchain install stable --profile minimal --component rustfmt
 
       - name: Cache Cargo
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -122,7 +122,7 @@ jobs:
             linux-app-v2-${{ runner.os }}-
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"
@@ -184,7 +184,7 @@ jobs:
 
       - name: Upload native inline browser proof
         if: always() && steps.inline-browser.outcome != 'skipped'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: linux-inline-browser
           retention-days: 14
@@ -218,7 +218,7 @@ jobs:
 
       - name: Upload native Gateway switching proof
         if: always() && steps.gateway-switch.outcome != 'skipped'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: linux-gateway-switch
           retention-days: 14
@@ -238,7 +238,7 @@ jobs:
 
       - name: Upload native desktop sharing proof
         if: always() && steps.desktop-sharing.outcome != 'skipped'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: linux-desktop-sharing
           retention-days: 14
@@ -259,7 +259,7 @@ jobs:
 
       - name: Upload native Quick Chat proof
         if: always() && steps.quick-chat.outcome != 'skipped'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: linux-quick-chat
           retention-days: 14
@@ -302,7 +302,7 @@ jobs:
 
       - name: Download prebuilt AOT runtime
         if: github.event_name == 'workflow_dispatch' && inputs.desktop_runtime == 'aot'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           github-token: ${{ github.token }}
           repository: ${{ github.repository }}
@@ -353,7 +353,7 @@ jobs:
 
       - name: Upload first-run failure log
         if: github.event_name == 'workflow_dispatch' && failure() && steps.first-run.outcome == 'failure'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: linux-first-run-failure
           retention-days: 14
@@ -381,7 +381,7 @@ jobs:
 
       - name: Upload packaged runtime failure evidence
         if: github.event_name == 'workflow_dispatch' && failure() && steps.packaged-runtime.outcome == 'failure'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: linux-packaged-runtime-failure
           retention-days: 14
@@ -390,7 +390,7 @@ jobs:
 
       - name: Upload bundles
         if: github.event_name == 'workflow_dispatch'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: openclaw-linux-companion
           retention-days: 14
@@ -419,7 +419,7 @@ jobs:
       MACOSX_DEPLOYMENT_TARGET: "13.0"
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
           fetch-tags: false
@@ -438,7 +438,7 @@ jobs:
           openclaw_ensure_node "24.24.0"
 
       - name: Cache Cargo
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -469,7 +469,7 @@ jobs:
       # Reuse this build for installer changes. Releases always test their exact artifact.
       - name: Check whether to install the Windows bundle
         id: installer-scope
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@v9.0.0
         with:
           script: |
             const { posix } = require('node:path');
@@ -501,7 +501,7 @@ jobs:
             core.setOutput('install', install);
 
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
           fetch-tags: false
@@ -512,7 +512,7 @@ jobs:
         run: rustup toolchain install stable --profile minimal
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: off
           install-bun: "false"
@@ -522,7 +522,7 @@ jobs:
         run: node scripts/run-vitest.mjs src/daemon/terminal-cli.windows.test.ts --maxWorkers=1 --reporter=verbose
 
       - name: Cache Cargo
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache@v6.1.0
         with:
           path: |
             ~/.cargo/registry
@@ -570,7 +570,7 @@ jobs:
           node apps/linux/tests/windows_installer_smoke.mjs
 
       - name: Upload Windows installer
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: openclaw-windows-desktop
           retention-days: 14

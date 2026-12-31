@@ -49,13 +49,13 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Checkout authenticated P recovery owner
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
           submodules: false
       - name: Set up trusted recovery dependencies
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: off
           install-bun: "false"
@@ -68,7 +68,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/release-ci-summary.mjs --seal-recovery
       - name: Upload immutable recovery aggregate
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ steps.recovery.outputs.artifact_name }}
           path: ${{ runner.temp }}/qualification-recovery/full-release-validation-manifest.json
@@ -87,17 +87,17 @@ jobs:
       request: ${{ steps.dispatch.outputs.request }}
       source_sha: ${{ steps.dispatch.outputs.source_sha }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           fetch-depth: 1
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version: "24.24.0"
 
       - name: Setup trusted readiness dependencies
-        uses: ./.github/actions/setup-release-verifier
+        uses: $/.github/actions/setup-release-verifier
       - name: Dispatch non-publishing preparation
         id: dispatch
         env:
@@ -114,7 +114,7 @@ jobs:
           node scripts/openclaw-release-ready.mjs dispatch-prepare "${args[@]}"
       - name: Retain exact preparation dispatches
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: release-preparation-request-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/release-ready/request.json
@@ -141,18 +141,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version: "24.24.0"
 
       - name: Setup trusted readiness dependencies
-        uses: ./.github/actions/setup-release-verifier
+        uses: $/.github/actions/setup-release-verifier
       # Set up trusted tooling before introducing candidate files into the workspace.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.prepare.outputs.source_sha }}
           path: .release-source
@@ -169,7 +169,7 @@ jobs:
             --output "$RUNNER_TEMP/release-ready"
       - name: Upload immutable readiness receipt
         id: artifact
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ steps.seal.outputs.artifact_name }}
           path: ${{ runner.temp }}/release-ready/release-ready.json
@@ -204,12 +204,12 @@ jobs:
       contents: read
     steps:
       - name: Checkout authenticated P admission owner
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
           submodules: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version: "24.24.0"
           package-manager-cache: false
@@ -219,7 +219,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/release-qualification-admission.mjs
       - name: Upload immutable qualification admission
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ steps.admission.outputs.artifact_name }}
           path: ${{ runner.temp }}/qualification-admission/qualification-admission.json

@@ -71,7 +71,7 @@ jobs:
         id: checkout
         continue-on-error: true
         if: github.event_name == 'pull_request'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
           fetch-depth: 2
@@ -81,7 +81,7 @@ jobs:
 
       - name: Checkout scheduled admission
         if: github.event_name == 'schedule'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
           sparse-checkout: |
@@ -92,7 +92,7 @@ jobs:
       - name: Detect scheduled security changes
         id: scheduled_scope
         if: github.event_name == 'schedule'
-        uses: ./.github/actions/detect-scheduled-changes
+        uses: $/.github/actions/detect-scheduled-changes
         with:
           git-diff: "true"
           proofs: |
@@ -139,7 +139,7 @@ jobs:
         env:
           CODEQL_CHECKOUT_OUTCOME: ${{ steps.checkout.outcome }}
           CODEQL_SCHEDULED_PROOFS: ${{ steps.scheduled_scope.outputs.proofs }}
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@v9.0.0
         with:
           script: |
             const categories = [
@@ -211,13 +211,13 @@ jobs:
     steps:
       - name: Checkout
         if: ${{ matrix.category != 'actions' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           submodules: false
 
       - name: Checkout Actions security sources
         if: ${{ matrix.category == 'actions' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           submodules: false
           sparse-checkout: |
@@ -226,12 +226,12 @@ jobs:
             .github/codeql
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@24c54180a607b1449ed407dd24f251e4e9147c8d # v4.38.3
+        uses: github/codeql-action/init@v4.38.3
         with:
           languages: ${{ matrix.language }}
           config-file: ${{ matrix.config_file }}
 
       - name: Analyze
-        uses: github/codeql-action/analyze@24c54180a607b1449ed407dd24f251e4e9147c8d # v4.38.3
+        uses: github/codeql-action/analyze@v4.38.3
         with:
           category: "/codeql-security-high/${{ matrix.category }}"

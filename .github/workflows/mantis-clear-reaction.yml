@@ -28,7 +28,7 @@ jobs:
     steps:
       - name: Create Mantis cleanup GitHub App token
         id: mantis_reaction_token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
+        uses: actions/create-github-app-token@v3.3.0
         with:
           app-id: ${{ secrets.MANTIS_GITHUB_APP_ID }}
           private-key: ${{ secrets.MANTIS_GITHUB_APP_PRIVATE_KEY }}
@@ -37,7 +37,7 @@ jobs:
           permission-issues: write
 
       - name: Remove Mantis eyes reaction
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@v9.0.0
         env:
           COMMENT_ID: ${{ inputs.comment-id }}
           REACTION_ID: ${{ inputs.reaction-id }}

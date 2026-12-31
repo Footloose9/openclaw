@@ -25,12 +25,12 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           submodules: false
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"
@@ -38,7 +38,7 @@ jobs:
 
       - name: Setup Android toolchain
         id: android-toolchain
-        uses: ./.github/actions/setup-android-toolchain
+        uses: $/.github/actions/setup-android-toolchain
         with:
           cache-mode: restore
           gradle-java-version: "21"
@@ -47,7 +47,7 @@ jobs:
           install-native-deps: "true"
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@24c54180a607b1449ed407dd24f251e4e9147c8d # v4.38.3
+        uses: github/codeql-action/init@v4.38.3
         with:
           languages: java-kotlin
           build-mode: manual
@@ -60,6 +60,6 @@ jobs:
         run: ./gradlew --no-daemon :app:assemblePlayDebug
 
       - name: Analyze
-        uses: github/codeql-action/analyze@24c54180a607b1449ed407dd24f251e4e9147c8d # v4.38.3
+        uses: github/codeql-action/analyze@v4.38.3
         with:
           category: "/codeql-critical-security/android"

@@ -44,11 +44,11 @@ jobs:
         run: echo "started-at=$(date +%s)" >> "$GITHUB_OUTPUT"
 
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
 
       - name: Setup Node environment
         id: setup-node-env
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: read-write
           dependency-cache: ${{ matrix.platform == 'linux' && vars.OPENCLAW_CI_RUNNER_BACKEND != 'boat' && 'true' || 'false' }}
@@ -60,7 +60,7 @@ jobs:
       - name: Save Node toolchain cache
         if: ${{ steps.setup-node-env.outputs.cache-mode == 'read-write' && runner.os != 'Windows' && runner.environment != 'github-hosted' && steps.setup-node-env.outputs.node-toolchain-populated == 'true' && steps.setup-node-env.outputs.node-toolchain-cache-matched-key != steps.setup-node-env.outputs.node-toolchain-cache-key }}
         continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: ${{ steps.setup-node-env.outputs.node-toolchain-cache-path }}
           key: ${{ steps.setup-node-env.outputs.node-toolchain-cache-key }}
@@ -104,7 +104,7 @@ jobs:
       - name: Save exact dependency cache
         if: ${{ steps.setup-node-env.outputs.cache-mode == 'read-write' && steps.setup-node-env.outputs.dependency-cache-key != '' && steps.setup-node-env.outputs.dependency-cache-hit != 'true' }}
         continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: |
             node_modules
@@ -119,7 +119,7 @@ jobs:
         id: publisher-store-cache
         if: ${{ steps.setup-node-env.outputs.cache-mode == 'read-write' && steps.setup-node-env.outputs.pnpm-store-cache-key != '' && steps.setup-node-env.outputs.pnpm-store-cache-hit != 'true' }}
         continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: ${{ steps.setup-node-env.outputs.pnpm-store-cache-path }}
           key: ${{ steps.setup-node-env.outputs.pnpm-store-cache-key }}
@@ -147,7 +147,7 @@ jobs:
         if: ${{ steps.blacksmith-worker-budget-ready.outcome == 'success' && steps.blacksmith-worker-budget-ready.outputs.ready == 'true' }}
         timeout-minutes: 3
         continue-on-error: true
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           semantic-checks: "true"
           cache-mode: read-write
@@ -171,7 +171,7 @@ jobs:
         if: ${{ steps.blacksmith-worker-cache-env.outcome == 'success' && steps.blacksmith-worker-cache-env.outputs.cache-mode == 'read-write' && steps.blacksmith-worker-cache-env.outputs.vitest-worker-cache-prefix != '' && steps.blacksmith-runtime-workers.outcome == 'success' }}
         timeout-minutes: 2
         continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: .artifacts/vitest-worker-cache/run-cache-runtime-0
           key: ${{ steps.blacksmith-worker-cache-env.outputs.vitest-worker-cache-prefix }}-runtime-${{ github.run_id }}-${{ github.run_attempt }}
@@ -180,7 +180,7 @@ jobs:
         if: *blacksmith_worker_cache_ready
         timeout-minutes: 2
         continue-on-error: true
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/restore@v6.1.0
         with:
           path: .artifacts/vitest-worker-cache/run-cache-tooling-0
           key: ${{ steps.blacksmith-worker-cache-env.outputs.vitest-worker-cache-prefix }}-tooling-${{ github.run_id }}-${{ github.run_attempt }}
@@ -201,21 +201,21 @@ jobs:
         if: ${{ steps.blacksmith-worker-cache-env.outcome == 'success' && steps.blacksmith-worker-cache-env.outputs.cache-mode == 'read-write' && steps.blacksmith-worker-cache-env.outputs.vitest-worker-cache-prefix != '' && steps.blacksmith-tooling-workers.outcome == 'success' }}
         timeout-minutes: 2
         continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: .artifacts/vitest-worker-cache/run-cache-tooling-0
           key: ${{ steps.blacksmith-worker-cache-env.outputs.vitest-worker-cache-prefix }}-tooling-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Warm pinned Bun release assets
         if: runner.os == 'Linux' && !(matrix.platform == 'linux' && vars.OPENCLAW_CI_RUNNER_BACKEND == 'boat')
-        uses: ./.github/actions/setup-test-bun
+        uses: $/.github/actions/setup-test-bun
         with:
           cache-mode: read-write
 
       - name: Warm Playwright Chromium
         if: runner.os == 'Linux' && !(matrix.platform == 'linux' && vars.OPENCLAW_CI_RUNNER_BACKEND == 'boat')
         timeout-minutes: 15
-        uses: ./.github/actions/setup-playwright-chromium
+        uses: $/.github/actions/setup-playwright-chromium
         with:
           cache-mode: read-write
 
@@ -232,13 +232,13 @@ jobs:
         platform: ${{ fromJSON(vars.OPENCLAW_CI_RUNNER_BACKEND == 'boat' && '["linux-hosted"]' || vars.OPENCLAW_CI_RUNNER_BACKEND == 'hybrid' && '["linux", "linux-hosted"]' || '["linux"]') }}
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
 
       # Independent setup consumes the latest completed dependency seed. This
       # job never publishes dependencies, even if their short publisher is busy.
       - name: Setup Node environment
         id: setup-node-env
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           semantic-checks: "true"
           cache-mode: read-write
@@ -254,7 +254,7 @@ jobs:
         run: echo "version=$(node -p 'process.versions.node')" >> "$GITHUB_OUTPUT"
 
       - name: Setup pinned Bun test runtime
-        uses: ./.github/actions/setup-test-bun
+        uses: $/.github/actions/setup-test-bun
 
       # Match source-only shards before SDK/runtime builds change resolution topology.
       - name: Prepare compiled Vitest workers
@@ -270,7 +270,7 @@ jobs:
       - name: Save compiled Vitest workers
         if: ${{ matrix.platform == 'linux' && steps.setup-node-env.outputs.cache-mode == 'read-write' && steps.setup-node-env.outputs.vitest-worker-cache-key != '' }}
         continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: .artifacts/vitest-worker-cache/run-cache-0
           key: ${{ steps.setup-node-env.outputs.vitest-worker-cache-key }}
@@ -278,7 +278,7 @@ jobs:
       - name: Save runtime compiled Vitest workers
         if: ${{ matrix.platform == 'linux' && steps.setup-node-env.outputs.cache-mode == 'read-write' && steps.setup-node-env.outputs.vitest-worker-cache-prefix != '' }}
         continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: .artifacts/vitest-worker-cache/run-cache-runtime-0
           key: ${{ steps.setup-node-env.outputs.vitest-worker-cache-prefix }}-runtime-${{ github.run_id }}-${{ github.run_attempt }}
@@ -286,7 +286,7 @@ jobs:
       - name: Save tooling compiled Vitest workers
         if: ${{ matrix.platform == 'linux' && steps.setup-node-env.outputs.cache-mode == 'read-write' && steps.setup-node-env.outputs.vitest-worker-cache-prefix != '' }}
         continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: .artifacts/vitest-worker-cache/run-cache-tooling-0
           key: ${{ steps.setup-node-env.outputs.vitest-worker-cache-prefix }}-tooling-${{ github.run_id }}-${{ github.run_attempt }}
@@ -296,7 +296,7 @@ jobs:
       - name: Restore native SDK boundary cache
         id: extension-package-boundary-cache
         if: ${{ steps.setup-node-env.outputs.cache-mode == 'read-write' && (matrix.platform == 'macos' || runner.environment != 'github-hosted') }}
-        uses: ./.github/actions/sdk-declarations
+        uses: $/.github/actions/sdk-declarations
         with:
           mode: restore-main
           cache-mode: ${{ steps.setup-node-env.outputs.cache-mode }}
@@ -308,7 +308,7 @@ jobs:
       - name: Save native SDK boundary cache
         if: ${{ steps.setup-node-env.outputs.cache-mode == 'read-write' && (matrix.platform == 'macos' || runner.environment != 'github-hosted') && steps.extension-package-boundary-cache.outputs.cache-hit != 'true' }}
         continue-on-error: true
-        uses: ./.github/actions/sdk-declarations
+        uses: $/.github/actions/sdk-declarations
         with:
           mode: save-main
           candidate-trust: main
@@ -321,7 +321,7 @@ jobs:
       - name: Setup release build runtime and cache
         id: release-build-env
         if: ${{ matrix.platform == 'linux' }}
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           node-version: ${{ env.RELEASE_BUILD_NODE_VERSION }}
           install-deps: "false"
@@ -344,7 +344,7 @@ jobs:
       - name: Save build-all cache
         if: ${{ steps.release-build-env.outputs.cache-mode == 'read-write' && steps.release-build-env.outputs.build-all-cache-key != '' }}
         continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: .artifacts/build-all-cache
           key: ${{ steps.release-build-env.outputs.build-all-cache-key }}
@@ -352,7 +352,7 @@ jobs:
       - name: Save dist build cache
         if: ${{ matrix.platform == 'linux' && steps.setup-node-env.outputs.cache-mode == 'read-write' }}
         continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: |
             dist/
@@ -364,7 +364,7 @@ jobs:
 
       - name: Restore test Node runtime
         if: ${{ matrix.platform == 'linux' && steps.test-node.outputs.version != env.RELEASE_BUILD_NODE_VERSION }}
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           node-version: ${{ steps.test-node.outputs.version }}
           install-deps: "false"
@@ -394,7 +394,7 @@ jobs:
       - name: Save hosted compiled Vitest workers
         if: ${{ matrix.platform == 'linux-hosted' && steps.setup-node-env.outputs.cache-mode == 'read-write' && steps.setup-node-env.outputs.vitest-worker-cache-key != '' && steps.warm-caches.outcome == 'success' }}
         continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: .artifacts/vitest-worker-cache/run-cache-0
           key: ${{ steps.setup-node-env.outputs.vitest-worker-cache-key }}
@@ -410,7 +410,7 @@ jobs:
       - name: Save hosted runtime compiled Vitest workers
         if: ${{ matrix.platform == 'linux-hosted' && steps.setup-node-env.outputs.cache-mode == 'read-write' && steps.setup-node-env.outputs.vitest-worker-cache-prefix != '' && steps.warm-caches.outcome == 'success' && steps.hosted-runtime-workers.outcome == 'success' }}
         continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: .artifacts/vitest-worker-cache/run-cache-runtime-0
           key: ${{ steps.setup-node-env.outputs.vitest-worker-cache-prefix }}-runtime-${{ github.run_id }}-${{ github.run_attempt }}
@@ -427,7 +427,7 @@ jobs:
       - name: Save hosted tooling compiled Vitest workers
         if: ${{ matrix.platform == 'linux-hosted' && steps.setup-node-env.outputs.cache-mode == 'read-write' && steps.setup-node-env.outputs.vitest-worker-cache-prefix != '' && steps.warm-caches.outcome == 'success' && steps.hosted-tooling-workers.outcome == 'success' }}
         continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: .artifacts/vitest-worker-cache/run-cache-tooling-0
           key: ${{ steps.setup-node-env.outputs.vitest-worker-cache-prefix }}-tooling-${{ github.run_id }}-${{ github.run_attempt }}
@@ -437,7 +437,7 @@ jobs:
       - name: Save built-source compiled Vitest workers
         if: ${{ matrix.platform == 'linux' && steps.setup-node-env.outputs.cache-mode == 'read-write' && steps.warm-caches.outcome == 'success' }}
         continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: .artifacts/vitest-worker-cache/run-cache-0
           key: ${{ github.repository }}-vitest-workers-built-v1-protected-${{ steps.setup-node-env.outputs.node-toolchain-cache-key }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -445,7 +445,7 @@ jobs:
       - name: Save Vitest transform cache
         if: ${{ steps.setup-node-env.outputs.cache-mode == 'read-write' && steps.setup-node-env.outputs.vitest-cache-key != '' }}
         continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: .cache/openclaw-vitest-fs-cache
           key: ${{ steps.setup-node-env.outputs.vitest-cache-key }}
@@ -453,7 +453,7 @@ jobs:
       - name: Save Node compile cache
         if: ${{ steps.setup-node-env.outputs.cache-mode == 'read-write' && steps.setup-node-env.outputs.node-compile-cache-key != '' }}
         continue-on-error: true
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: .cache/openclaw-node-compile-cache
           key: ${{ steps.setup-node-env.outputs.node-compile-cache-key }}

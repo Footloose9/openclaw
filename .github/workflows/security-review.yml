@@ -64,7 +64,7 @@ jobs:
         id: checkout
         continue-on-error: true
         timeout-minutes: 5
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: security-review-primary
           persist-credentials: false
@@ -82,7 +82,7 @@ jobs:
         id: checkout_retry
         if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
         timeout-minutes: 5
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: security-review-retry
           persist-credentials: false
@@ -102,7 +102,7 @@ jobs:
 
       - name: Setup supported Node runtime
         timeout-minutes: 3
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: "24.24.0"
           package-manager-cache: false
@@ -160,7 +160,7 @@ jobs:
         id: checkout
         continue-on-error: true
         timeout-minutes: 5
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: security-review-primary
           persist-credentials: false
@@ -189,7 +189,7 @@ jobs:
         id: checkout_retry
         if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
         timeout-minutes: 5
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: security-review-retry
           persist-credentials: false
@@ -221,12 +221,12 @@ jobs:
       - name: Setup trusted policy runtime
         id: runtime
         timeout-minutes: 3
-        uses: ./.github/actions/setup-security-review
+        uses: $/.github/actions/setup-security-review
 
       - name: Create organization membership token
         id: membership-token
         continue-on-error: true
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@v3.3.0
         with:
           client-id: "Iv23liqHwxPRQvijJgQH"
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
@@ -236,7 +236,7 @@ jobs:
         id: membership-token-fallback
         if: steps.membership-token.outcome == 'failure'
         continue-on-error: true
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@v3.3.0
         with:
           client-id: "Iv23ligq9c5OOL43NyqQ"
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY_FALLBACK }}
@@ -257,7 +257,7 @@ jobs:
         id: app-token
         if: github.event_name == 'pull_request_target' && github.event.action != 'closed' && matrix.pr == github.event.pull_request.number && steps.detect.outputs.autoscrub == 'true'
         continue-on-error: true
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@v3.3.0
         with:
           app-id: "2729701"
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
@@ -269,7 +269,7 @@ jobs:
         id: app-token-fallback
         if: github.event_name == 'pull_request_target' && github.event.action != 'closed' && matrix.pr == github.event.pull_request.number && steps.detect.outputs.autoscrub == 'true' && steps.app-token.outcome == 'failure'
         continue-on-error: true
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@v3.3.0
         with:
           app-id: "2971289"
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY_FALLBACK }}
@@ -305,7 +305,7 @@ jobs:
       - name: Report security review bootstrap failure
         if: ${{ failure() && !cancelled() && steps.runtime.outcome != 'success' }}
         timeout-minutes: 3
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@v9.0.0
         with:
           retries: 3
           script: |

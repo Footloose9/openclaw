@@ -94,17 +94,17 @@ jobs:
       attempt: ${{ github.run_attempt }}
     steps:
       - name: Checkout Boat runner tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
       - name: Require the release execution plan
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           name: full-release-execution-plan-${{ github.run_id }}
           path: ${{ runner.temp }}/full-release-execution-plan
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"
@@ -114,13 +114,13 @@ jobs:
           CI: "true"
         run: pnpm install --filter openclaw... --frozen-lockfile --prefer-offline --ignore-scripts
       - name: Setup Boat
-        uses: ./.github/actions/setup-boat
+        uses: $/.github/actions/setup-boat
       - name: Setup Crabbox
         run: node --import ./scripts/tsx.mjs scripts/crabbox-setup.mts
       - name: Recover earlier Boat allocations
         id: recovery
         timeout-minutes: 10
-        uses: ./.github/actions/boat-release-runner
+        uses: $/.github/actions/boat-release-runner
         with:
           operation: recover
           role: ${{ inputs.mode }}
@@ -131,7 +131,7 @@ jobs:
           app-private-key: ${{ secrets.BOAT_RUNNER_APP_PRIVATE_KEY }}
       - name: Provision Boat watcher
         id: runner
-        uses: ./.github/actions/boat-release-runner
+        uses: $/.github/actions/boat-release-runner
         with:
           operation: provision
           runner-token: ${{ steps.recovery.outputs.token }}
@@ -184,14 +184,14 @@ jobs:
         run: echo "deadline=$(( $(date +%s) + 330 * 60 ))" >> "$GITHUB_OUTPUT"
 
       - name: Checkout release state tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Checkout admitted qualification verifier
         if: ${{ inputs.qualification_workflow_sha != '' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.qualification_workflow_sha }}
           path: qualification-verifier
@@ -200,20 +200,20 @@ jobs:
           submodules: false
 
       - name: Download immutable release execution plan
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           name: full-release-execution-plan-${{ github.run_id }}
           path: ${{ runner.temp }}/full-release-execution-plan
 
       - name: Setup supported Node runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
 
       - name: Setup qualification verifier dependencies
         if: inputs.qualification_workflow_sha == ''
-        uses: ./.github/actions/setup-pnpm-store-cache
+        uses: $/.github/actions/setup-pnpm-store-cache
         with:
           cache-mode: off
           package-manager-file: ./package.json
@@ -303,7 +303,7 @@ jobs:
 
       - name: Upload release state
         if: always() && steps.state.outputs.state != ''
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: full-release-${{ inputs.mode == 'decision' && 'decision' || 'diagnostics' }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/full-release-${{ inputs.mode == 'decision' && 'decision' || 'diagnostics' }}
@@ -337,7 +337,7 @@ jobs:
       # runner stays offline; cleanup still waits for Watch to actually finish.
       - name: Bound the Boat watcher queue
         timeout-minutes: 47
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@v9.0.0
         env:
           WATCHER_LABEL: ${{ needs.provision.outputs.label }}
         with:
@@ -400,13 +400,13 @@ jobs:
     steps:
       - name: Checkout Boat runner tooling
         if: always()
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
       - name: Setup Node environment
         if: always()
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"
@@ -418,13 +418,13 @@ jobs:
         run: pnpm install --filter openclaw... --frozen-lockfile --prefer-offline --ignore-scripts
       - name: Setup Boat
         if: always()
-        uses: ./.github/actions/setup-boat
+        uses: $/.github/actions/setup-boat
       - name: Setup Crabbox
         if: always()
         run: node --import ./scripts/tsx.mjs scripts/crabbox-setup.mts
       - name: Remove Boat watcher
         if: always()
-        uses: ./.github/actions/boat-release-runner
+        uses: $/.github/actions/boat-release-runner
         with:
           operation: cleanup
           role: ${{ inputs.mode }}

@@ -82,7 +82,7 @@ runs:
     - name: Prepare Android proof prerequisites
       if: inputs.android == 'true'
       id: android
-      uses: ./.github/actions/setup-android-toolchain
+      uses: $/.github/actions/setup-android-toolchain
       with:
         cache-mode: restore
         install-native-deps: "true"

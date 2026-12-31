@@ -71,7 +71,7 @@ jobs:
           fi
 
       - name: Checkout exact qualification target
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -93,7 +93,7 @@ jobs:
 
       - name: Prepare candidate Gateway toolchain
         if: inputs.client_sha != ''
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           node-version: "24.24.0"
           install-bun: "false"
@@ -105,7 +105,7 @@ jobs:
 
       - name: Checkout independent candidate Gateway
         if: inputs.client_sha != '' && inputs.target_sha != '' && inputs.target_sha != github.sha
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.target_sha }}
           path: .openclaw/tmp/candidate-gateway
@@ -113,7 +113,7 @@ jobs:
 
       - name: Checkout frozen stable client source
         if: inputs.client_sha != ''
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: refs/tags/${{ inputs.client_release_tag }}
           fetch-tags: false
@@ -133,13 +133,13 @@ jobs:
       - name: Prepare stable Gateway selection
         if: inputs.client_sha == ''
         id: gateway-preparation
-        uses: ./.github/actions/prepare-mobile-release-gateway
+        uses: $/.github/actions/prepare-mobile-release-gateway
         with:
           artifact-name: android-release-gateway-selection-${{ github.run_id }}
 
       - name: Setup Android toolchain and standard emulator images
         id: android-toolchain
-        uses: ./.github/actions/setup-android-toolchain
+        uses: $/.github/actions/setup-android-toolchain
         with:
           cache-mode: "off"
           gradle-java-version: "21"
@@ -164,7 +164,7 @@ jobs:
 
       - name: Retain sanitized qualification evidence
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: android-release-e2e-${{ github.run_id }}-${{ github.run_attempt }}
           path: |

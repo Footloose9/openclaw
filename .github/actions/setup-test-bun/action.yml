@@ -32,7 +32,7 @@ runs:
     - name: Restore pinned Bun release assets
       id: cache
       if: inputs.cache-mode != 'off'
-      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      uses: actions/cache/restore@v6.1.0
       with:
         path: ${{ steps.identity.outputs.path }}
         key: ${{ steps.identity.outputs.key }}
@@ -62,7 +62,7 @@ runs:
     - name: Save pinned Bun release assets
       if: ${{ success() && inputs.cache-mode == 'read-write' && github.repository == 'openclaw/openclaw' && github.ref == 'refs/heads/main' && github.workflow == 'Vitest Cache Warm' && steps.cache.outputs.cache-hit != 'true' }}
       continue-on-error: true
-      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      uses: actions/cache/save@v6.1.0
       with:
         path: ${{ steps.identity.outputs.path }}
         key: ${{ steps.identity.outputs.key }}

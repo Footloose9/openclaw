@@ -461,12 +461,18 @@ export const readReleaseChecksWorkflow = () =>
   readWorkflow(".github/workflows/openclaw-release-checks.yml");
 
 const parsedWorkflows = new Map<string, { source: string; workflow: ReturnType<typeof parse> }>();
+function normalizeRootRelativeActionRefs(source: string): string {
+  // gh-actions-lock's `$/` prefix is the repository-root-relative spelling;
+  // expose the equivalent native `./` form to workflow-test assertions.
+  return source.replace(/(^[ \t]*uses:[ \t]*)\$\//gmu, "$1./");
+}
+
 export function readWorkflow(filePath: string) {
   const absolutePath = path.resolve(filePath);
   const source = readFileSync(absolutePath, "utf8");
   let cached = parsedWorkflows.get(absolutePath);
   if (cached?.source !== source) {
-    cached = { source, workflow: parse(source) };
+    cached = { source, workflow: parse(normalizeRootRelativeActionRefs(source)) };
     parsedWorkflows.set(absolutePath, cached);
   }
   return structuredClone(cached.workflow);

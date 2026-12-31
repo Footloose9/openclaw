@@ -36,7 +36,7 @@ jobs:
       pull-requests: write
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
           fetch-depth: 1
@@ -50,7 +50,7 @@ jobs:
             /scripts/lib/timeout-error.mjs
           sparse-checkout-cone-mode: false
           persist-credentials: false
-      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
+      - uses: actions/create-github-app-token@v3.3.0
         id: app-token
         continue-on-error: true
         with:
@@ -60,7 +60,7 @@ jobs:
           permission-members: read
           permission-metadata: read
           permission-pull-requests: write
-      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
+      - uses: actions/create-github-app-token@v3.3.0
         id: app-token-fallback
         if: steps.app-token.outcome == 'failure'
         with:
@@ -71,7 +71,7 @@ jobs:
           permission-metadata: read
           permission-pull-requests: write
       - name: Run Barnacle auto-response
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@v9.0.0
         with:
           github-token: ${{ steps.app-token.outputs.token || steps.app-token-fallback.outputs.token }}
           script: |

@@ -89,7 +89,7 @@ runs:
     - name: Update standing refit pull request
       id: publish
       if: steps.refit.outputs.changed == 'true' && steps.planner_admission.outcome == 'success'
-      uses: ./.github/actions/publish-generated-pr
+      uses: $/.github/actions/publish-generated-pr
       with:
         contents-client-id: Iv23liOECG0slfuhz093
         contents-private-key: ${{ inputs.contents-private-key }}

@@ -58,7 +58,7 @@ jobs:
       remaining-closures: ${{ steps.evaluate.outputs.remaining-closures }}
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -68,7 +68,7 @@ jobs:
             .github/workflows/stale.yml
       - name: Test issue/PR lifecycle policy
         run: node --test test/scripts/stale-lifecycle.node.mjs
-      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
+      - uses: actions/create-github-app-token@v3.3.0
         id: app-token
         continue-on-error: true
         with:
@@ -77,7 +77,7 @@ jobs:
           permission-actions: read
           permission-issues: write
           permission-pull-requests: write
-      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
+      - uses: actions/create-github-app-token@v3.3.0
         id: app-token-fallback
         continue-on-error: true
         with:
@@ -87,7 +87,7 @@ jobs:
           permission-issues: write
           permission-pull-requests: write
       # Cache holds only scan position. GitHub comments own warning/head facts.
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: actions/cache/restore@v6.1.0
         id: pr-cursor
         if: ${{ (github.event_name != 'workflow_dispatch' || inputs.dry_run == false) && inputs.item_numbers == '' }}
         with:
@@ -96,7 +96,7 @@ jobs:
           restore-keys: barnacle-lifecycle-scan-v2-
       - name: Evaluate issue/PR inactivity
         id: evaluate
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@v9.0.0
         env:
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run != false }}
           ITEM_NUMBERS: ${{ inputs.item_numbers }}
@@ -131,7 +131,7 @@ jobs:
             core.setOutput("remaining-closures", result.remainingClosures);
             await auditRecentBugClosures({ github: barnacle, context, core });
 
-      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: actions/cache/save@v6.1.0
         if: ${{ !cancelled() && steps.evaluate.outputs.checkpoint-written == 'true' && (github.event_name != 'workflow_dispatch' || inputs.dry_run == false) && inputs.item_numbers == '' }}
         with:
           path: .cache/barnacle-lifecycle-scan.json
@@ -140,7 +140,7 @@ jobs:
         if: ${{ !cancelled() && steps.evaluate.outputs.checkpoint-written == 'true' && (github.event_name != 'workflow_dispatch' || inputs.dry_run == false) && inputs.item_numbers == '' }}
         # Verify through the same runtime-token/ref scope used to save the cache,
         # not GitHub's separate REST cache list.
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/restore@v6.1.0
         with:
           path: .cache/barnacle-lifecycle-scan.json
           key: barnacle-lifecycle-scan-v2-${{ github.run_id }}-${{ github.run_attempt }}

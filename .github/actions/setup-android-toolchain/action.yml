@@ -93,7 +93,7 @@ runs:
     # inputs, so every lane restores what it resolves instead of fetching it from Maven Central.
     - name: Restore and save Gradle dependency cache
       if: (inputs.gradle-cache-mode || inputs.cache-mode) == 'read-write'
-      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      uses: actions/cache@v6.1.0
       with:
         path: |
           ~/.gradle/caches/modules-2
@@ -106,7 +106,7 @@ runs:
 
     - name: Restore Gradle dependency cache
       if: (inputs.gradle-cache-mode || inputs.cache-mode) == 'restore'
-      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      uses: actions/cache/restore@v6.1.0
       with:
         path: |
           ~/.gradle/caches/modules-2
@@ -119,7 +119,7 @@ runs:
     - name: Restore Android SDK cache
       id: android-sdk-cache
       if: inputs.cache-mode != 'off'
-      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      uses: actions/cache/restore@v6.1.0
       with:
         path: ~/.android-sdk
         key: ${{ runner.os }}-android-sdk-v2-cmdline-15859902-platform-37.0-build-tools-37.0.0-${{ inputs.install-screenshot-emulators == 'true' && 'screenshot-emulators' || 'base' }}
@@ -268,7 +268,7 @@ runs:
 
     - name: Save Android SDK cache
       if: inputs.cache-mode == 'read-write' && steps.android-sdk-cache.outputs.cache-hit != 'true'
-      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      uses: actions/cache/save@v6.1.0
       with:
         path: ~/.android-sdk
         key: ${{ steps.android-sdk-cache.outputs.cache-primary-key }}

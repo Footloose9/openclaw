@@ -231,7 +231,7 @@ runs:
       if: steps.local-node.outputs.restore == 'true'
       id: node-toolchain-restore
       continue-on-error: true
-      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      uses: actions/cache/restore@v6.1.0
       with:
         path: ${{ runner.temp }}/openclaw-node-toolchain/node
         key: openclaw-node-toolchain-v1-${{ runner.os }}-${{ runner.arch }}-${{ inputs.node-version }}-
@@ -315,7 +315,7 @@ runs:
       id: dependency-cache
       if: inputs.cache-mode != 'off' && inputs.dependency-cache == 'true'
       continue-on-error: true
-      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      uses: actions/cache/restore@v6.1.0
       with:
         path: |
           node_modules
@@ -343,7 +343,7 @@ runs:
 
     - name: Setup pnpm
       id: setup-pnpm
-      uses: ./.github/actions/setup-pnpm-store-cache
+      uses: $/.github/actions/setup-pnpm-store-cache
       with:
         node-version: ${{ inputs.node-version }}
         # On an exact dependency-cache hit, the same archive already restored
@@ -355,7 +355,7 @@ runs:
     - name: Restore Vitest transform cache
       id: vitest-cache
       if: inputs.cache-mode != 'off' && (inputs.vitest-fs-cache == 'true' || inputs.restore-test-caches == 'true') && runner.os != 'Windows'
-      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      uses: actions/cache/restore@v6.1.0
       with:
         path: .cache/openclaw-vitest-fs-cache
         # v5 uses workspace-relative archive members across runner layouts.
@@ -406,7 +406,7 @@ runs:
     - name: Restore Node compile cache
       id: node-compile-cache
       if: inputs.cache-mode != 'off' && (inputs.node-compile-cache == 'true' || inputs.restore-test-caches == 'true') && runner.os != 'Windows'
-      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      uses: actions/cache/restore@v6.1.0
       with:
         path: .cache/openclaw-node-compile-cache
         # The warmer compiles build tools and test orchestration into one seed.
@@ -508,7 +508,7 @@ runs:
       id: vitest-worker-cache
       if: inputs.cache-mode != 'off' && inputs.vitest-worker-cache == 'true' && runner.os == 'Linux' && steps.vitest-worker-seed.outputs.restored != 'true'
       continue-on-error: true
-      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      uses: actions/cache/restore@v6.1.0
       with:
         path: ${{ steps.vitest-worker-cache-meta.outputs.path }}
         key: ${{ steps.vitest-worker-cache-meta.outputs.prefix }}-${{ steps.vitest-worker-cache-meta.outputs.preset }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -527,7 +527,7 @@ runs:
     - name: Restore build-all cache
       id: build-all-cache
       if: inputs.cache-mode != 'off' && inputs.build-all-cache-scope != ''
-      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      uses: actions/cache/restore@v6.1.0
       with:
         path: .artifacts/build-all-cache
         # Each protected warmer attempt publishes a new immutable generation.

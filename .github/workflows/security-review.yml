@@ -225,6 +225,7 @@ jobs:
 
       - name: Create organization membership token
         id: membership-token
+        if: github.repository == 'openclaw/openclaw'
         continue-on-error: true
         uses: actions/create-github-app-token@v3.3.0
         with:
@@ -234,13 +235,44 @@ jobs:
 
       - name: Create fallback organization membership token
         id: membership-token-fallback
-        if: steps.membership-token.outcome == 'failure'
+        if: github.repository == 'openclaw/openclaw' && steps.membership-token.outcome == 'failure'
         continue-on-error: true
         uses: actions/create-github-app-token@v3.3.0
         with:
           client-id: "Iv23ligq9c5OOL43NyqQ"
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY_FALLBACK }}
           permission-members: read
+
+      - name: Publish missing security-review credential receipt
+        if: steps.membership-token.outcome == 'failure' && steps.membership-token-fallback.outcome == 'failure'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        with:
+          retries: 3
+          script: |
+            const pull_number = Number(process.env.OPENCLAW_SECURITY_REVIEW_PR_NUMBER);
+            const sha = process.env.OPENCLAW_SECURITY_REVIEW_HEAD_SHA;
+            if (!Number.isSafeInteger(pull_number) || pull_number <= 0 || !/^[a-f0-9]{40}$/.test(sha ?? '')) {
+              throw new Error('Invalid security-review identity for credential receipt.');
+            }
+            const { data: pr } = await github.rest.pulls.get({ ...context.repo, pull_number });
+            if (pr.state !== 'open' || pr.head.sha !== sha) {
+              core.info('The PR closed or moved; skipping the obsolete credential receipt.');
+              return;
+            }
+            await github.rest.repos.createCommitStatus({
+              ...context.repo,
+              sha,
+              context: 'openclaw/ci-gate',
+              state: 'failure',
+              description: 'Security review blocked: required GitHub App credentials are unavailable',
+              target_url: context.serverUrl + "/" + context.repo.owner + "/" + context.repo.repo + "/actions/runs/" + context.runId,
+            });
+
+      - name: Stop security review without membership credentials
+        if: steps.membership-token.outcome == 'failure' && steps.membership-token-fallback.outcome == 'failure'
+        run: |
+          echo "::error::Security review is blocked: neither the primary nor fallback organization-membership credential is available."
+          exit 1
 
       # Preparation is limited to direct PR events. CI-completion, scheduled,
       # and command reviews retain their own fresh enforcement/publication step.
@@ -255,7 +287,7 @@ jobs:
 
       - name: Create autoscrub app token
         id: app-token
-        if: github.event_name == 'pull_request_target' && github.event.action != 'closed' && matrix.pr == github.event.pull_request.number && steps.detect.outputs.autoscrub == 'true'
+        if: github.repository == 'openclaw/openclaw' && github.event_name == 'pull_request_target' && github.event.action != 'closed' && matrix.pr == github.event.pull_request.number && steps.detect.outputs.autoscrub == 'true'
         continue-on-error: true
         uses: actions/create-github-app-token@v3.3.0
         with:
@@ -267,7 +299,7 @@ jobs:
 
       - name: Create fallback autoscrub app token
         id: app-token-fallback
-        if: github.event_name == 'pull_request_target' && github.event.action != 'closed' && matrix.pr == github.event.pull_request.number && steps.detect.outputs.autoscrub == 'true' && steps.app-token.outcome == 'failure'
+        if: github.repository == 'openclaw/openclaw' && github.event_name == 'pull_request_target' && github.event.action != 'closed' && matrix.pr == github.event.pull_request.number && steps.detect.outputs.autoscrub == 'true' && steps.app-token.outcome == 'failure'
         continue-on-error: true
         uses: actions/create-github-app-token@v3.3.0
         with:
@@ -278,7 +310,7 @@ jobs:
           permission-contents: write
 
       - name: Remove package lockfile changes
-        if: github.event_name == 'pull_request_target' && github.event.action != 'closed' && matrix.pr == github.event.pull_request.number && steps.detect.outputs.autoscrub == 'true'
+        if: github.repository == 'openclaw/openclaw' && github.event_name == 'pull_request_target' && github.event.action != 'closed' && matrix.pr == github.event.pull_request.number && steps.detect.outputs.autoscrub == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           OPENCLAW_DEPENDENCY_GUARD_AUTOSCRUB_TOKEN: ${{ steps.app-token.outputs.token || steps.app-token-fallback.outputs.token }}
@@ -287,6 +319,7 @@ jobs:
         run: node scripts/github/security-review.mjs
 
       - name: Enforce security review
+        id: enforce
         if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -299,6 +332,67 @@ jobs:
           else
             node scripts/github/security-review.mjs
           fi
+
+      - name: Emit deterministic security-review receipt
+        if: always()
+        env:
+          REPOSITORY: ${{ github.repository }}
+          REPOSITORY_MODE: ${{ github.repository == 'openclaw/openclaw' && 'upstream' || 'fork' }}
+          PR_NUMBER: ${{ matrix.pr }}
+          HEAD_SHA: ${{ matrix.head }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          PRIMARY_CREDENTIAL: ${{ steps.membership-token.outcome }}
+          FALLBACK_CREDENTIAL: ${{ steps.membership-token-fallback.outcome }}
+          RUNTIME_STAGE: ${{ steps.runtime.outcome }}
+          DETECT_STAGE: ${{ steps.detect.outcome }}
+          ENFORCE_STAGE: ${{ steps.enforce.outcome }}
+        run: |
+          set -euo pipefail
+          mkdir -p security-review-receipt
+          jq -n \
+            --arg schema "openclaw.security-review-receipt.v2" \
+            --arg repository "$REPOSITORY" \
+            --arg mode "$REPOSITORY_MODE" \
+            --arg pr "$PR_NUMBER" \
+            --arg head "$HEAD_SHA" \
+            --arg run "$RUN_ID" \
+            --arg attempt "$RUN_ATTEMPT" \
+            --arg primary "$PRIMARY_CREDENTIAL" \
+            --arg fallback "$FALLBACK_CREDENTIAL" \
+            --arg runtime "$RUNTIME_STAGE" \
+            --arg detect "$DETECT_STAGE" \
+            --arg enforce "$ENFORCE_STAGE" \
+            '{
+              schema_version: $schema,
+              repository: $repository,
+              repository_mode: $mode,
+              pull_request: ($pr | tonumber),
+              head_sha: $head,
+              workflow_run_id: ($run | tonumber),
+              workflow_run_attempt: ($attempt | tonumber),
+              changed_file_source: "exact_git_commit_diff",
+              credentials: {primary_membership: $primary, fallback_membership: $fallback},
+              stages: {runtime: $runtime, detect: $detect, enforce: $enforce},
+              disposition: (
+                if $mode == "fork"
+                then "fork_local_review"
+                elif $primary == "failure" and $fallback == "failure"
+                then "blocked_missing_credential"
+                elif $enforce == "success"
+                then "completed"
+                else "incomplete"
+                end
+              )
+            }' > security-review-receipt/receipt.json
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: security-review-receipt-${{ matrix.pr }}-${{ matrix.head }}
+          path: security-review-receipt/receipt.json
+          if-no-files-found: error
+          retention-days: 90
 
       # Bootstrap failures cannot load the repository's normal status publisher.
       # This checkout-independent path can only fail the scheduled head closed.

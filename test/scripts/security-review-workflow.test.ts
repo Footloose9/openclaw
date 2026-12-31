@@ -559,7 +559,10 @@ describe("security review workflow trust boundaries", () => {
         ["permission-members", "read"],
       ]);
     }
-    expect(membershipSteps[1]?.if).toBe("steps.membership-token.outcome == 'failure'");
+    expect(membershipSteps.map((step) => step.if)).toEqual([
+      "github.repository == 'openclaw/openclaw'",
+      "github.repository == 'openclaw/openclaw' && steps.membership-token.outcome == 'failure'",
+    ]);
     for (const step of steps.filter((candidate) => candidate.env?.OPENCLAW_SECURITY_REVIEW_MODE)) {
       expect(step.env?.GH_APP_TOKEN).toBe(
         "${{ steps.membership-token.outputs.token || steps.membership-token-fallback.outputs.token }}",
@@ -595,7 +598,7 @@ describe("security review workflow trust boundaries", () => {
       ).toBe(allowed);
     }
     expect(commands[1]?.if).toBe(
-      "github.event_name == 'pull_request_target' && github.event.action != 'closed' && matrix.pr == github.event.pull_request.number && steps.detect.outputs.autoscrub == 'true'",
+      "github.repository == 'openclaw/openclaw' && github.event_name == 'pull_request_target' && github.event.action != 'closed' && matrix.pr == github.event.pull_request.number && steps.detect.outputs.autoscrub == 'true'",
     );
     for (const [runtime, cancelled, allowed] of [
       ["success", false, true],

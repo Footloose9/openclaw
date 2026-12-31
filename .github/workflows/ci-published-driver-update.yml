@@ -87,7 +87,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: $/.github/actions/setup-node-env
+      - uses: ./.github/actions/setup-node-env
         timeout-minutes: 2
         with:
           install-bun: "false"

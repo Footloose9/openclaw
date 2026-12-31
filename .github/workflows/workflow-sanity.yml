@@ -240,7 +240,7 @@ jobs:
           # with those references normalized back to `./…`.
           lint_root="$RUNNER_TEMP/actionlint-worktree"
           rm -rf "$lint_root"
-          mkdir -p "$lint_root/.github"
+          mkdir -p "$lint_root/.git" "$lint_root/.github"
           cp -a .github/actionlint.yaml "$lint_root/.github/actionlint.yaml"
           cp -a .github/workflows "$lint_root/.github/workflows"
           cp -a .github/actions "$lint_root/.github/actions"

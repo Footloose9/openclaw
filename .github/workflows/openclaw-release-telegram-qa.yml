@@ -289,7 +289,7 @@ jobs:
           [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
 
       - name: Setup candidate build toolchain
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: off
           node-version: ${{ env.NODE_VERSION }}
@@ -791,7 +791,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup trusted harness Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: off
           node-version: ${{ env.NODE_VERSION }}

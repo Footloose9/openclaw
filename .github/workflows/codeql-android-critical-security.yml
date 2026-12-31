@@ -30,7 +30,7 @@ jobs:
           submodules: false
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"
@@ -38,7 +38,7 @@ jobs:
 
       - name: Setup Android toolchain
         id: android-toolchain
-        uses: ./.github/actions/setup-android-toolchain
+        uses: $/.github/actions/setup-android-toolchain
         with:
           cache-mode: restore
           gradle-java-version: "21"

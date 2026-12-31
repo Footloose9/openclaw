@@ -126,7 +126,7 @@ jobs:
       - name: Prepare capability Node environment
         timeout-minutes: ${{ inputs.capability_fidelity && 15 || 240 }}
         if: inputs.capability_fidelity
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           node-version: "24.24.0"
           install-bun: "false"
@@ -149,7 +149,7 @@ jobs:
 
       - name: Prepare candidate Gateway toolchain
         if: inputs.client_sha != ''
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           node-version: "24.24.0"
           install-bun: "false"
@@ -189,7 +189,7 @@ jobs:
       - name: Prepare stable Gateway selection
         if: inputs.client_sha == '' && inputs.capability_fidelity != true
         id: gateway-preparation
-        uses: ./.github/actions/prepare-mobile-release-gateway
+        uses: $/.github/actions/prepare-mobile-release-gateway
         with:
           artifact-name: ios-release-gateway-selection-${{ github.run_id }}
           record-install-clock: "true"

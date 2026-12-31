@@ -62,7 +62,7 @@ jobs:
           persist-credentials: false
       - name: Detect scheduled input changes
         id: scope
-        uses: ./.github/actions/detect-scheduled-changes
+        uses: $/.github/actions/detect-scheduled-changes
         with:
           proof-jobs: |
             Validate provider scaffold
@@ -99,7 +99,7 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"

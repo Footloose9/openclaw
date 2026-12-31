@@ -221,7 +221,7 @@ jobs:
       - name: Setup trusted policy runtime
         id: runtime
         timeout-minutes: 3
-        uses: ./.github/actions/setup-security-review
+        uses: $/.github/actions/setup-security-review
 
       - name: Create organization membership token
         id: membership-token

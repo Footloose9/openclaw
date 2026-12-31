@@ -147,7 +147,7 @@ jobs:
 
       - name: Setup Node environment
         id: setup-node-env
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: ${{ github.event_name == 'workflow_dispatch' && 'read-write' || 'restore' }}
           install-bun: "false"
@@ -249,7 +249,7 @@ jobs:
           key: ${{ runner.os }}-dist-build-v2-${{ github.sha }}
 
       - name: Prepare Testbox shell
-        uses: ./.github/actions/prepare-testbox-shell
+        uses: $/.github/actions/prepare-testbox-shell
         with:
           base-ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || 'HEAD' }}
 

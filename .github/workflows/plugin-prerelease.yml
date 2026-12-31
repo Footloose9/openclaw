@@ -257,7 +257,7 @@ jobs:
           node-version: "24.24.0"
 
       - name: Setup manifest pnpm
-        uses: ./.github/actions/setup-pnpm-store-cache
+        uses: $/.github/actions/setup-pnpm-store-cache
         with:
           cache-mode: restore
           node-version: "24.24.0"
@@ -694,7 +694,7 @@ jobs:
           submodules: false
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"
@@ -731,7 +731,7 @@ jobs:
           submodules: false
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"
@@ -821,14 +821,14 @@ jobs:
           submodules: false
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"
 
       - name: Setup pinned Bun test runtime
         if: matrix.requires_bun == true
-        uses: ./.github/actions/setup-test-bun
+        uses: $/.github/actions/setup-test-bun
 
       - *checkout_exclusion_tooling
 
@@ -941,7 +941,7 @@ jobs:
           submodules: false
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"

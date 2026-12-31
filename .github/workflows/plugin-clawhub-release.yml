@@ -242,7 +242,7 @@ jobs:
 
       - name: Setup Node environment
         if: inputs.prepared_artifact == ''
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}
@@ -593,7 +593,7 @@ jobs:
 
       - name: Setup Node environment
         if: inputs.prepared_artifact == ''
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}
@@ -844,7 +844,7 @@ jobs:
         run: node scripts/release-approval-receipt.mjs wait-clawhub-authorization
       - name: Setup original packed verifier dependencies
         if: *original_packed
-        uses: ./.github/actions/setup-pnpm-store-cache
+        uses: $/.github/actions/setup-pnpm-store-cache
         with:
           cache-mode: "off"
           node-version: ${{ env.NODE_VERSION }}

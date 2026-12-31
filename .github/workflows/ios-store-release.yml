@@ -63,7 +63,7 @@ jobs:
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: off
           install-bun: "false"
@@ -215,7 +215,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: off
           install-bun: "false"
@@ -334,7 +334,7 @@ jobs:
           git config --global url."${signing_repo}".insteadOf git@github.com:openclaw/apps-signing.git
 
       - name: Create job-owned iOS signing keychain
-        uses: ./.github/actions/ios-signing-keychain
+        uses: $/.github/actions/ios-signing-keychain
 
       - name: Validate readonly iOS signing key access
         env:

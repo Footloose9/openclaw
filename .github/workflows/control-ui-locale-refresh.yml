@@ -139,7 +139,7 @@ jobs:
           submodules: false
 
       - name: Reconcile stale generated locale PR
-        uses: ./.github/actions/publish-generated-pr
+        uses: $/.github/actions/publish-generated-pr
         with:
           mode: ${{ github.event_name == 'workflow_dispatch' && inputs.token_preflight_only && 'preflight' || 'reconcile-stale' }}
           contents-client-id: Iv23liOECG0slfuhz093
@@ -234,7 +234,7 @@ jobs:
           submodules: false
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"
@@ -313,7 +313,7 @@ jobs:
           submodules: false
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"
@@ -356,7 +356,7 @@ jobs:
         run: node --import tsx scripts/control-ui-i18n.ts check
 
       - name: Open or update generated locale PR
-        uses: ./.github/actions/publish-generated-pr
+        uses: $/.github/actions/publish-generated-pr
         with:
           mode: publish
           contents-client-id: Iv23liOECG0slfuhz093

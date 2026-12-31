@@ -48,7 +48,7 @@ jobs:
 
       - name: Setup Node environment
         id: setup-node-env
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: read-write
           dependency-cache: ${{ matrix.platform == 'linux' && vars.OPENCLAW_CI_RUNNER_BACKEND != 'boat' && 'true' || 'false' }}
@@ -147,7 +147,7 @@ jobs:
         if: ${{ steps.blacksmith-worker-budget-ready.outcome == 'success' && steps.blacksmith-worker-budget-ready.outputs.ready == 'true' }}
         timeout-minutes: 3
         continue-on-error: true
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           semantic-checks: "true"
           cache-mode: read-write
@@ -208,14 +208,14 @@ jobs:
 
       - name: Warm pinned Bun release assets
         if: runner.os == 'Linux' && !(matrix.platform == 'linux' && vars.OPENCLAW_CI_RUNNER_BACKEND == 'boat')
-        uses: ./.github/actions/setup-test-bun
+        uses: $/.github/actions/setup-test-bun
         with:
           cache-mode: read-write
 
       - name: Warm Playwright Chromium
         if: runner.os == 'Linux' && !(matrix.platform == 'linux' && vars.OPENCLAW_CI_RUNNER_BACKEND == 'boat')
         timeout-minutes: 15
-        uses: ./.github/actions/setup-playwright-chromium
+        uses: $/.github/actions/setup-playwright-chromium
         with:
           cache-mode: read-write
 
@@ -238,7 +238,7 @@ jobs:
       # job never publishes dependencies, even if their short publisher is busy.
       - name: Setup Node environment
         id: setup-node-env
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           semantic-checks: "true"
           cache-mode: read-write
@@ -254,7 +254,7 @@ jobs:
         run: echo "version=$(node -p 'process.versions.node')" >> "$GITHUB_OUTPUT"
 
       - name: Setup pinned Bun test runtime
-        uses: ./.github/actions/setup-test-bun
+        uses: $/.github/actions/setup-test-bun
 
       # Match source-only shards before SDK/runtime builds change resolution topology.
       - name: Prepare compiled Vitest workers
@@ -296,7 +296,7 @@ jobs:
       - name: Restore native SDK boundary cache
         id: extension-package-boundary-cache
         if: ${{ steps.setup-node-env.outputs.cache-mode == 'read-write' && (matrix.platform == 'macos' || runner.environment != 'github-hosted') }}
-        uses: ./.github/actions/sdk-declarations
+        uses: $/.github/actions/sdk-declarations
         with:
           mode: restore-main
           cache-mode: ${{ steps.setup-node-env.outputs.cache-mode }}
@@ -308,7 +308,7 @@ jobs:
       - name: Save native SDK boundary cache
         if: ${{ steps.setup-node-env.outputs.cache-mode == 'read-write' && (matrix.platform == 'macos' || runner.environment != 'github-hosted') && steps.extension-package-boundary-cache.outputs.cache-hit != 'true' }}
         continue-on-error: true
-        uses: ./.github/actions/sdk-declarations
+        uses: $/.github/actions/sdk-declarations
         with:
           mode: save-main
           candidate-trust: main
@@ -321,7 +321,7 @@ jobs:
       - name: Setup release build runtime and cache
         id: release-build-env
         if: ${{ matrix.platform == 'linux' }}
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           node-version: ${{ env.RELEASE_BUILD_NODE_VERSION }}
           install-deps: "false"
@@ -364,7 +364,7 @@ jobs:
 
       - name: Restore test Node runtime
         if: ${{ matrix.platform == 'linux' && steps.test-node.outputs.version != env.RELEASE_BUILD_NODE_VERSION }}
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           node-version: ${{ steps.test-node.outputs.version }}
           install-deps: "false"

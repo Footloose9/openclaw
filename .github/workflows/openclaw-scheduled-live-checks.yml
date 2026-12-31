@@ -40,7 +40,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: "off"
       - name: Plan scheduled every-file tests
@@ -65,7 +65,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: "off"
           semantic-checks: "true"

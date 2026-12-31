@@ -949,7 +949,7 @@ jobs:
       - name: Publish to clawgrit reports
         if: ${{ needs.resolve_target.outputs.secret_eligible == 'true' && steps.prepare.outputs.ready == 'true' && steps.prepare.outputs.already_published != 'true' }}
         continue-on-error: ${{ env.REPORT_PUBLISH_REQUIRED != 'true' }}
-        uses: $/.github/actions/publish-generated-pr
+        uses: ./.github/actions/publish-generated-pr
         with:
           repository: clawgrit-reports
           contents-client-id: Iv23liOECG0slfuhz093
@@ -1724,7 +1724,7 @@ jobs:
           package-manager-cache: false
 
       - name: Set up frozen package manager
-        uses: $/.github/actions/setup-pnpm-store-cache
+        uses: ./.github/actions/setup-pnpm-store-cache
         with:
           cache-mode: off
           node-version: 24.24.0

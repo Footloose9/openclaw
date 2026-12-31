@@ -110,7 +110,7 @@ jobs:
           install -m 700 scripts/android-sips-linux.sh "$tool_dir/android-sips-linux.sh"
 
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: off
           install-bun: "true"
@@ -118,7 +118,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
 
       - name: Setup Android toolchain
-        uses: $/.github/actions/setup-android-toolchain
+        uses: ./.github/actions/setup-android-toolchain
         with:
           cache-mode: off
           gradle-cache-mode: restore

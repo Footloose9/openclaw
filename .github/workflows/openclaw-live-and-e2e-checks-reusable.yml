@@ -751,7 +751,7 @@ jobs:
       # Prepare the pinned executable before any other source checkout.
       - name: Setup Bun test runtime
         if: inputs.test_runtime == 'bun' && !inputs.prepare_only
-        uses: $/.github/actions/setup-test-bun
+        uses: ./.github/actions/setup-test-bun
 
       - name: Pack Bun test runtime
         if: inputs.test_runtime == 'bun' && !inputs.prepare_only
@@ -1315,7 +1315,7 @@ jobs:
           fetch-depth: 1
 
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}
@@ -1475,7 +1475,7 @@ jobs:
           fetch-depth: 1
 
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}
@@ -1856,7 +1856,7 @@ jobs:
 
       - name: Setup Node environment
         if: contains(matrix.profiles, inputs.release_test_profile)
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}
@@ -2287,7 +2287,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
 
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}
@@ -2524,7 +2524,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
 
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: off
           node-version: ${{ env.NODE_VERSION }}
@@ -2958,7 +2958,7 @@ jobs:
 
       - name: Setup Node environment
         if: (steps.plan.outputs.needs_package == '1' && steps.package_source.outputs.required == 'true') || (inputs.enable_prepublish_plugin_registry && steps.plan.outputs.needs_prepublish_plugin_registry == '1' && inputs.prepublish_plugin_registry_artifact_id == '')
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}
@@ -4804,7 +4804,7 @@ jobs:
 
       - name: Setup Node environment
         if: steps.selection.outputs.run == 'true'
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}
@@ -5052,7 +5052,7 @@ jobs:
 
       - name: Setup Node environment
         if: steps.codex_compat.outputs.run_lane != 'false' && contains(matrix.profiles, inputs.release_test_profile) && (inputs.live_suite_filter == '' || inputs.live_suite_filter == matrix.suite_id || inputs.live_suite_filter == matrix.suite_group)
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}
@@ -5289,7 +5289,7 @@ jobs:
 
       - name: Setup Node environment
         if: contains(matrix.profiles, inputs.release_test_profile) && (inputs.live_suite_filter == '' || inputs.live_suite_filter == matrix.suite_id || (inputs.live_suite_filter == 'native-live-extensions-media-video' && startsWith(matrix.suite_id, 'native-live-extensions-media-video-')))
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}

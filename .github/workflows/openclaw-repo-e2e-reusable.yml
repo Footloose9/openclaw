@@ -118,7 +118,7 @@ jobs:
             /src/shared/non-packaged-plugin-dirs.ts
           sparse-checkout-cone-mode: false
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: "24.24.0"
@@ -168,7 +168,7 @@ jobs:
       - *checkout_target
       - *checkout_harness
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: "24.24.0"

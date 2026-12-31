@@ -109,7 +109,7 @@ jobs:
           printf 'workflow_sha=%s\n' "$EXPECTED_WORKFLOW_SHA"
 
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           node-version: "24.24.0"
           install-bun: "false"

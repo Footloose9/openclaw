@@ -52,7 +52,7 @@ jobs:
           node-version: "24.24.0"
 
       - name: Setup trusted readiness dependencies
-        uses: $/.github/actions/setup-release-verifier
+        uses: ./.github/actions/setup-release-verifier
       - name: Dispatch existing protected publisher
         id: dispatch
         env:
@@ -95,7 +95,7 @@ jobs:
           node-version: "24.24.0"
 
       - name: Setup trusted readiness dependencies
-        uses: $/.github/actions/setup-release-verifier
+        uses: ./.github/actions/setup-release-verifier
       - name: Verify the original publication, without redispatching
         env:
           GH_TOKEN: ${{ github.token }}
@@ -170,7 +170,7 @@ jobs:
           node-version: "24.24.0"
 
       - name: Setup trusted readiness dependencies
-        uses: $/.github/actions/setup-release-verifier
+        uses: ./.github/actions/setup-release-verifier
       - name: Publish the verified draft
         env:
           GH_TOKEN: ${{ github.token }}
@@ -297,7 +297,7 @@ jobs:
           node-version: "24.24.0"
 
       - name: Setup trusted readiness dependencies
-        uses: $/.github/actions/setup-release-verifier
+        uses: ./.github/actions/setup-release-verifier
       - name: Dispatch detached Linux mirror
         timeout-minutes: 3
         env:
@@ -352,7 +352,7 @@ jobs:
           node-version: "24.24.0"
 
       - name: Setup trusted readiness dependencies
-        uses: $/.github/actions/setup-release-verifier
+        uses: ./.github/actions/setup-release-verifier
       - name: Create Linux release request token
         id: linux_request_token
         uses: actions/create-github-app-token@v3.3.0
@@ -460,7 +460,7 @@ jobs:
           node-version: "24.24.0"
 
       - name: Setup trusted readiness dependencies
-        uses: $/.github/actions/setup-release-verifier
+        uses: ./.github/actions/setup-release-verifier
       - name: Dispatch detached Windows promotion
         env:
           GH_TOKEN: ${{ github.token }}

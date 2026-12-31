@@ -56,18 +56,18 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"
       - name: Setup Boat
-        uses: $/.github/actions/setup-boat
+        uses: ./.github/actions/setup-boat
       - name: Setup Crabbox
         run: node --import ./scripts/tsx.mjs scripts/crabbox-setup.mts
       - name: Recover earlier Boat allocations
         id: recovery
         timeout-minutes: 10
-        uses: $/.github/actions/boat-release-runner
+        uses: ./.github/actions/boat-release-runner
         with:
           operation: recover
           role: nightly
@@ -78,7 +78,7 @@ jobs:
           app-private-key: ${{ secrets.BOAT_RUNNER_APP_PRIVATE_KEY }}
       - name: Provision nightly runner
         id: nightly
-        uses: $/.github/actions/boat-release-runner
+        uses: ./.github/actions/boat-release-runner
         with:
           operation: provision
           runner-token: ${{ steps.recovery.outputs.token }}
@@ -115,7 +115,7 @@ jobs:
           persist-credentials: false
       - &nightly_node
         name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"
@@ -210,12 +210,12 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"
       - name: Setup Boat
-        uses: $/.github/actions/setup-boat
+        uses: ./.github/actions/setup-boat
       - name: Setup Crabbox
         run: node --import ./scripts/tsx.mjs scripts/crabbox-setup.mts
       # This hosted job must not wait on runner_canary: a runner that never
@@ -285,7 +285,7 @@ jobs:
       - name: Cleanup nightly runner
         id: nightly
         if: always()
-        uses: $/.github/actions/boat-release-runner
+        uses: ./.github/actions/boat-release-runner
         with:
           operation: cleanup
           role: nightly

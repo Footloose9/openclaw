@@ -154,7 +154,7 @@ jobs:
 
       - name: Setup Node environment
         if: inputs.readback_run_id == ''
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}
@@ -524,7 +524,7 @@ jobs:
           path: .release-harness
 
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: off
           node-version: ${{ env.NODE_VERSION }}

@@ -120,7 +120,7 @@ jobs:
         run: python3 "$AOT_ROOT/helper.py" extract
 
       - name: Setup pinned Node and repository package manager
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           install-bun: "false"
           cache-mode: off

@@ -1513,7 +1513,7 @@ jobs:
             --producer-workflow-sha "${PRODUCER_WORKFLOW_SHA}"
 
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-deps: "false"

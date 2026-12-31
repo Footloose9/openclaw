@@ -328,7 +328,7 @@ jobs:
 
       - name: Setup Node environment
         if: inputs.prepared_artifact == ''
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}
@@ -566,7 +566,7 @@ jobs:
           fetch-depth: 1
 
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}
@@ -1516,7 +1516,7 @@ jobs:
 
       - name: Setup qualification verifier dependencies
         if: inputs.prepared_artifact != ''
-        uses: $/.github/actions/setup-pnpm-store-cache
+        uses: ./.github/actions/setup-pnpm-store-cache
         with:
           cache-mode: off
           package-manager-file: ./package.json

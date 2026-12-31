@@ -88,7 +88,7 @@ jobs:
         run: node scripts/ci-testbox-budget.mjs configure
 
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           semantic-checks: "true"
           cache-mode: restore
@@ -96,7 +96,7 @@ jobs:
           # Testbox hydration uses the ordinary pnpm store cache. Canonical CI
           # owns the exact dependency archive and never delegates here.
       - name: Prepare Testbox shell
-        uses: $/.github/actions/prepare-testbox-shell
+        uses: ./.github/actions/prepare-testbox-shell
         with:
           base-ref: HEAD
           android: "true"

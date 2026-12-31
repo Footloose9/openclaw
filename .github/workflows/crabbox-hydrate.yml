@@ -724,7 +724,7 @@ jobs:
       - *crabbox_retire_dependency_link_step
 
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         env:
           PNPM_HOME: ${{ runner.temp }}/pnpm-home
         with:

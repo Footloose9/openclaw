@@ -55,7 +55,7 @@ jobs:
           persist-credentials: false
           submodules: false
       - name: Set up trusted recovery dependencies
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: off
           install-bun: "false"
@@ -97,7 +97,7 @@ jobs:
           node-version: "24.24.0"
 
       - name: Setup trusted readiness dependencies
-        uses: $/.github/actions/setup-release-verifier
+        uses: ./.github/actions/setup-release-verifier
       - name: Dispatch non-publishing preparation
         id: dispatch
         env:
@@ -150,7 +150,7 @@ jobs:
           node-version: "24.24.0"
 
       - name: Setup trusted readiness dependencies
-        uses: $/.github/actions/setup-release-verifier
+        uses: ./.github/actions/setup-release-verifier
       # Set up trusted tooling before introducing candidate files into the workspace.
       - uses: actions/checkout@v7.0.1
         with:

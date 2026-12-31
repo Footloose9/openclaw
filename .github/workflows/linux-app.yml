@@ -122,7 +122,7 @@ jobs:
             linux-app-v2-${{ runner.os }}-
 
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"
@@ -512,7 +512,7 @@ jobs:
         run: rustup toolchain install stable --profile minimal
 
       - name: Setup Node environment
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: off
           install-bun: "false"

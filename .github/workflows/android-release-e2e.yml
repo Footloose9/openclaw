@@ -93,7 +93,7 @@ jobs:
 
       - name: Prepare candidate Gateway toolchain
         if: inputs.client_sha != ''
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           node-version: "24.24.0"
           install-bun: "false"
@@ -133,13 +133,13 @@ jobs:
       - name: Prepare stable Gateway selection
         if: inputs.client_sha == ''
         id: gateway-preparation
-        uses: $/.github/actions/prepare-mobile-release-gateway
+        uses: ./.github/actions/prepare-mobile-release-gateway
         with:
           artifact-name: android-release-gateway-selection-${{ github.run_id }}
 
       - name: Setup Android toolchain and standard emulator images
         id: android-toolchain
-        uses: $/.github/actions/setup-android-toolchain
+        uses: ./.github/actions/setup-android-toolchain
         with:
           cache-mode: "off"
           gradle-java-version: "21"

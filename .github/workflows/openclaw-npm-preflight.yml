@@ -187,7 +187,7 @@ jobs:
 
       - name: Setup Node environment
         id: setup-node-env
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}
@@ -383,7 +383,7 @@ jobs:
       - *validate_npm_source
       - name: Setup Node environment
         id: setup-node-env
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: read-write
           node-version: ${{ env.NODE_VERSION }}
@@ -547,7 +547,7 @@ jobs:
 
       - name: Setup Node environment
         id: setup-node-env
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}
@@ -680,7 +680,7 @@ jobs:
 
       - name: Setup Node environment
         id: setup-node-env
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}
@@ -830,7 +830,7 @@ jobs:
 
       - name: Setup Node environment
         id: setup-node-env
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: restore
           node-version: ${{ env.NODE_VERSION }}

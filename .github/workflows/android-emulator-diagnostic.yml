@@ -166,7 +166,7 @@ jobs:
 
       - name: Setup screenshot Node environment
         if: inputs.operation == 'screenshots'
-        uses: $/.github/actions/setup-node-env
+        uses: ./.github/actions/setup-node-env
         with:
           cache-mode: off
           install-bun: "true"

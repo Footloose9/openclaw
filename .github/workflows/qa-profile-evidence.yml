@@ -387,7 +387,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_WORKFLOW_SHA"
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: off
           node-version: ${{ env.NODE_VERSION }}
@@ -502,7 +502,7 @@ jobs:
       - *restore_trusted_qa_harness
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: off
           node-version: ${{ env.NODE_VERSION }}
@@ -754,7 +754,7 @@ jobs:
       - *restore_trusted_qa_harness
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: off
           node-version: ${{ env.NODE_VERSION }}

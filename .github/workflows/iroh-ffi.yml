@@ -102,7 +102,7 @@ jobs:
 
       - name: Setup Android toolchain
         if: matrix.platform == 'android'
-        uses: ./.github/actions/setup-android-toolchain
+        uses: $/.github/actions/setup-android-toolchain
         with:
           gradle-java-version: "21"
 

@@ -231,7 +231,31 @@ jobs:
 
       - name: Lint workflows
         if: steps.scope.outputs.changed == 'true'
-        run: actionlint
+        shell: bash
+        run: |
+          set -euo pipefail
+          # gh-actions-lock uses `$/…` for same-repository actions so the
+          # runner can enforce their transitive pins. actionlint does not
+          # recognize that runner-only spelling, so lint an equivalent view
+          # with those references normalized back to `./…`.
+          lint_root="$RUNNER_TEMP/actionlint-worktree"
+          rm -rf "$lint_root"
+          mkdir -p "$lint_root/.github"
+          cp -a .github/actionlint.yaml "$lint_root/.github/actionlint.yaml"
+          cp -a .github/workflows "$lint_root/.github/workflows"
+          cp -a .github/actions "$lint_root/.github/actions"
+          python3 - "$lint_root" <<'PY'
+          from pathlib import Path
+          import sys
+
+          root = Path(sys.argv[1])
+          for directory in (root / ".github" / "workflows", root / ".github" / "actions"):
+              for path in directory.rglob("*"):
+                  if path.is_file() and path.suffix in {".yml", ".yaml"}:
+                      text = path.read_text()
+                      path.write_text(text.replace("uses: $/", "uses: ./"))
+          PY
+          (cd "$lint_root" && actionlint)
 
       - name: Audit all workflows with zizmor
         if: steps.scope.outputs.changed == 'true'
@@ -253,7 +277,7 @@ jobs:
     steps:
       - *workflow_sanity_checkout_step
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"

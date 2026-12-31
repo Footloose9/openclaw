@@ -343,7 +343,7 @@ runs:
 
     - name: Setup pnpm
       id: setup-pnpm
-      uses: ./.github/actions/setup-pnpm-store-cache
+      uses: $/.github/actions/setup-pnpm-store-cache
       with:
         node-version: ${{ inputs.node-version }}
         # On an exact dependency-cache hit, the same archive already restored

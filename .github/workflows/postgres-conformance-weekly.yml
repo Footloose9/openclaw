@@ -40,12 +40,12 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"
       - name: Run PostgreSQL conformance
-        uses: ./.github/actions/postgres-conformance
+        uses: $/.github/actions/postgres-conformance
         with:
           image: >-
             ${{ matrix.version == 'pg16' && 'pgvector/pgvector:pg16@sha256:7b822b0aac60967beb1ea5e576b8602c94c300a157d187f385ae3e0da199b90a'

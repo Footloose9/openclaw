@@ -115,7 +115,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/mantis/request-workflow-admission.mjs
       - name: Preserve trusted candidate-ref admission
-        uses: ./.github/actions/mantis-validate-trusted-ref
+        uses: $/.github/actions/mantis-validate-trusted-ref
         env:
           GH_TOKEN: ${{ github.token }}
         with:
@@ -140,7 +140,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - name: Setup trusted tooling
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           node-version: 24.24.0
           install-bun: "false"
@@ -247,7 +247,7 @@ jobs:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
       - name: Setup trusted finalizer dependencies
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           node-version: 24.24.0
           install-bun: "false"

@@ -37,7 +37,7 @@ jobs:
           submodules: false
 
       - name: Setup Node environment
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"
@@ -101,7 +101,7 @@ jobs:
           path: apps/shared/OpenClawKit/Sources/OpenClawChatUI/Resources/Mermaid
 
       - name: Setup Node environment for native protocol generation
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: restore
           install-bun: "false"

@@ -70,7 +70,7 @@ jobs:
           echo "sha=$base" >> "$GITHUB_OUTPUT"
 
       - name: Ensure PR base commit
-        uses: ./.github/actions/ensure-base-commit
+        uses: $/.github/actions/ensure-base-commit
         with:
           base-sha: ${{ steps.scan-base.outputs.sha }}
           fetch-ref: ${{ github.event.pull_request.base.ref }}

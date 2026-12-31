@@ -92,7 +92,7 @@ jobs:
       - name: Detect scheduled security changes
         id: scheduled_scope
         if: github.event_name == 'schedule'
-        uses: ./.github/actions/detect-scheduled-changes
+        uses: $/.github/actions/detect-scheduled-changes
         with:
           git-diff: "true"
           proofs: |

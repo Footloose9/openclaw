@@ -88,7 +88,7 @@ runs:
 
     - name: Create generated PR tokens
       id: tokens
-      uses: ./.github/actions/create-generated-pr-tokens
+      uses: $/.github/actions/create-generated-pr-tokens
       with:
         repository: ${{ inputs.repository }}
         contents-client-id: ${{ inputs.contents-client-id }}

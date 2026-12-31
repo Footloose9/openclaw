@@ -36,7 +36,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: Set up trusted tooling runtime
-        uses: ./.github/actions/setup-node-env
+        uses: $/.github/actions/setup-node-env
         with:
           cache-mode: off
           install-bun: "false"

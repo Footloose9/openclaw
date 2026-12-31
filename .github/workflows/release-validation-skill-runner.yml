@@ -163,6 +163,7 @@ jobs:
         with:
           app-id: "2729701"
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          permission-issues: write
 
       - name: Create fallback Barnacle app token
         uses: actions/create-github-app-token@v3.3.0
@@ -171,6 +172,7 @@ jobs:
         with:
           app-id: "2971289"
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY_FALLBACK }}
+          permission-issues: write
 
       - name: Publish campaign issue
         uses: actions/github-script@v9.0.0

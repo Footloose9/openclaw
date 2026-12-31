@@ -61,23 +61,24 @@ jobs:
           sparse-checkout: /scripts/github/pr-ci-sweeper.mjs
           sparse-checkout-cone-mode: false
           persist-credentials: false
-      # No permission-* subset here: requesting a permission the installation
-      # does not grant fails token minting outright, and these installations
-      # lack actions:write/checks:read (every sweep failed 2026-07-24 until the
-      # subset was reverted). No inputs = the app's full granted set, which the
-      # sweep's re-fire lane is known to work with.
+      # Limit the token to workflow-run observation and PR re-fire operations;
+      # it does not need actions:write or checks access.
       - uses: actions/create-github-app-token@v3.3.0
         id: app-token
         continue-on-error: true
         with:
           app-id: "2729701"
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          permission-actions: read
+          permission-pull-requests: write
       - uses: actions/create-github-app-token@v3.3.0
         id: app-token-fallback
         if: steps.app-token.outcome == 'failure'
         with:
           app-id: "2971289"
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY_FALLBACK }}
+          permission-actions: read
+          permission-pull-requests: write
       - name: Sweep dropped PR CI runs
         uses: actions/github-script@v9.0.0
         with:

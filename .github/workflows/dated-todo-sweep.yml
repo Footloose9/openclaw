@@ -124,9 +124,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.dry_run
         run: cat .artifacts/dated-todo-report.md
 
-      # No permission-* subset here: requesting a permission the installation
-      # does not grant fails token minting outright. No inputs uses the app's
-      # full granted set, matching the proven Barnacle fallback workflow.
+      # Limit the token to the issue operations used by this workflow.
       - name: Create Barnacle app token
         if: github.event_name != 'workflow_dispatch' || !inputs.dry_run
         uses: actions/create-github-app-token@v3.3.0
@@ -135,6 +133,7 @@ jobs:
         with:
           app-id: "2729701"
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          permission-issues: write
 
       - name: Create fallback Barnacle app token
         uses: actions/create-github-app-token@v3.3.0
@@ -143,6 +142,7 @@ jobs:
         with:
           app-id: "2971289"
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY_FALLBACK }}
+          permission-issues: write
 
       - name: Upsert dated TODO tracking issue
         if: github.event_name != 'workflow_dispatch' || !inputs.dry_run

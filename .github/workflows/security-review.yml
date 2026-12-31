@@ -64,7 +64,7 @@ jobs:
         id: checkout
         continue-on-error: true
         timeout-minutes: 5
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: security-review-primary
           persist-credentials: false
@@ -82,7 +82,7 @@ jobs:
         id: checkout_retry
         if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
         timeout-minutes: 5
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: security-review-retry
           persist-credentials: false
@@ -160,7 +160,7 @@ jobs:
         id: checkout
         continue-on-error: true
         timeout-minutes: 5
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: security-review-primary
           persist-credentials: false
@@ -189,7 +189,7 @@ jobs:
         id: checkout_retry
         if: ${{ !cancelled() && steps.checkout.outcome == 'failure' }}
         timeout-minutes: 5
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: security-review-retry
           persist-credentials: false

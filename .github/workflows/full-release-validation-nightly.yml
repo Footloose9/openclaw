@@ -51,7 +51,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout Boat runner tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -107,7 +107,7 @@ jobs:
           printf 'Managed nightly runner accepted run %s attempt %s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
       - &nightly_checkout
         name: Checkout scheduled main SHA
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
@@ -183,7 +183,7 @@ jobs:
 
       - name: Upload dispatch request record
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: full-release-validation-nightly-request
           path: .artifacts/full-release-validation/
@@ -205,7 +205,7 @@ jobs:
       actions: write
     steps:
       - name: Checkout Boat runner tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -225,7 +225,7 @@ jobs:
         timeout-minutes: 6
         if: github.event_name == 'workflow_dispatch' && inputs.operation == 'runner-canary' && needs.boat_nightly_runner.result == 'success'
         continue-on-error: true
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@v9.0.0
         env:
           CANARY_LABEL: ${{ needs.boat_nightly_runner.outputs.nightly_label }}
         with:
@@ -257,7 +257,7 @@ jobs:
       - name: Cancel an unfinished canary before cleanup
         if: always() && github.event_name == 'workflow_dispatch' && inputs.operation == 'runner-canary' && needs.boat_nightly_runner.result == 'success' && steps.canary_wait.outputs.terminal != 'true'
         timeout-minutes: 6
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@v9.0.0
         env:
           CANARY_LABEL: ${{ needs.boat_nightly_runner.outputs.nightly_label }}
         with:

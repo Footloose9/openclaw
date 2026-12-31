@@ -83,7 +83,7 @@ jobs:
     steps:
       - &checkout_target
         name: Checkout selected ref
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ inputs.ref }}
           fetch-depth: 1
@@ -102,7 +102,7 @@ jobs:
 
       - &checkout_harness
         name: Checkout trusted artifact harness
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           repository: ${{ inputs.workflow_repository }}
           ref: ${{ inputs.workflow_sha }}
@@ -142,7 +142,7 @@ jobs:
         run: node .release-harness/scripts/repo-e2e-artifacts.mts pack "$RUNNER_TEMP/repo-e2e-build" "$BUILD_PROFILE"
       - name: Upload repo E2E build
         id: upload
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: repo-e2e-${{ inputs.build_profile }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/repo-e2e-build/
@@ -175,7 +175,7 @@ jobs:
           install-bun: "true"
           native-secret-service: ${{ startsWith(matrix.command, 'pnpm test:e2e:gateway') && 'true' || 'false' }}
       - name: Download repo E2E build
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           artifact-ids: ${{ needs.build.outputs.artifact_id }}
           run-id: ${{ needs.build.outputs.artifact_run_id }}
@@ -208,7 +208,7 @@ jobs:
       - name: Download Bun test runtime
         id: test_bun_download
         if: inputs.test_runtime == 'bun'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           artifact-ids: ${{ inputs.test_bun_artifact_id }}
           path: ${{ runner.temp }}/test-bun-runtime
@@ -259,7 +259,7 @@ jobs:
 
       - name: Upload public repo E2E timeout diagnostics
         if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: repo-e2e-timeout-${{ strategy.job-index }}-${{ github.run_attempt }}
           # Raw diagnostics and screenshots remain private.
@@ -271,7 +271,7 @@ jobs:
       # This fixture uses synthetic documents and a mocked Gateway; exclude other UI artifacts.
       - name: Upload synthetic widget prompt failure evidence
         if: failure() && hashFiles('.artifacts/control-ui-e2e/control-ui-authenticated-widget-sandbox-*/widget-prompt-failure.json') != ''
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: widget-sandbox-repo-e2e-${{ strategy.job-index }}-${{ github.run_attempt }}
           path: |

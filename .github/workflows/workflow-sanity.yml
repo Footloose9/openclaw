@@ -30,13 +30,13 @@ jobs:
     steps:
       - &workflow_sanity_checkout_step
         name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
           persist-credentials: false
 
       - name: Setup supported Node runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: "24.24.0"
           package-manager-cache: false
@@ -48,7 +48,7 @@ jobs:
 
       - name: Detect workflow audit changes
         id: scope
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@v9.0.0
         with:
           script: |
             const { matchesGlob } = require('node:path');
@@ -105,7 +105,7 @@ jobs:
 
       - name: Setup Python
         if: steps.scope.outputs.changed == 'true'
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.14.8"
 

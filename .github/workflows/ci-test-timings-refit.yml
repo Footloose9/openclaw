@@ -20,7 +20,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
@@ -53,7 +53,7 @@ jobs:
       # Collection dominates elapsed time. Replay and admit against fresh source;
       # the publisher still rejects any relevant changes after this checkout.
       - name: Checkout replay source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: main
           fetch-depth: 0
@@ -76,7 +76,7 @@ jobs:
 
       - name: Checkout fresh replay source
         if: steps.initial.outcome == 'success' && steps.initial.outputs['deferred-reason'] == 'stale-input'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: main
           fetch-depth: 0
@@ -108,7 +108,7 @@ jobs:
 
       - name: Upload collection report after failure
         if: ${{ failure() && !cancelled() && steps.collect.outcome != 'skipped' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ci-test-timings-collection-report-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/ci-test-timings-collection.md

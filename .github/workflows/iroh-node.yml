@@ -61,7 +61,7 @@ jobs:
         working-directory: crates/openclaw-iroh-node
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
           fetch-tags: false
@@ -70,7 +70,7 @@ jobs:
 
       - name: Setup Node.js
         if: runner.os != 'macOS'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: "24.24.0"
           package-manager-cache: false
@@ -96,7 +96,7 @@ jobs:
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component clippy,rustfmt --target "$TARGET"
 
       - name: Cache Cargo
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        uses: Swatinem/rust-cache@v2.9.3
         with:
           prefix-key: iroh-node
           key: ${{ matrix.target }}
@@ -125,7 +125,7 @@ jobs:
       - name: Restore iroh-relay
         if: matrix.full
         id: relay-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache@v6.1.0
         with:
           path: ${{ runner.temp }}/iroh-relay
           key: iroh-relay-1.7.0-${{ runner.os }}-${{ runner.arch }}
@@ -155,7 +155,7 @@ jobs:
         run: node --test test/throughput.test.cjs
 
       - name: Upload binding
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: iroh-node-${{ matrix.target }}
           path: crates/openclaw-iroh-node/*.node
@@ -177,7 +177,7 @@ jobs:
             runner: ubuntu-24.04-arm
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
           fetch-tags: false
@@ -202,7 +202,7 @@ jobs:
               node --test test/binding.test.cjs'
 
       - name: Upload binding
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: iroh-node-${{ matrix.target }}
           path: crates/openclaw-iroh-node/*.node
@@ -219,7 +219,7 @@ jobs:
         working-directory: crates/openclaw-iroh-node
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 1
           fetch-tags: false
@@ -227,13 +227,13 @@ jobs:
           submodules: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: "24.24.0"
           package-manager-cache: false
 
       - name: Download bindings
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           pattern: iroh-node-*
           path: crates/openclaw-iroh-node/artifacts
@@ -267,7 +267,7 @@ jobs:
           ls -l "$RUNNER_TEMP/packages"
 
       - name: Upload packages
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: iroh-node-npm-packages
           path: ${{ runner.temp }}/packages/*.tgz
@@ -287,7 +287,7 @@ jobs:
       id-token: write
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           fetch-tags: false
@@ -311,13 +311,13 @@ jobs:
           fi
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: "24.24.0"
           package-manager-cache: false
 
       - name: Download packages
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           name: iroh-node-npm-packages
           path: packages

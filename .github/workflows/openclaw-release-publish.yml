@@ -421,7 +421,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Checkout release tag
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: refs/tags/${{ inputs.tag }}
           fetch-depth: 1
@@ -487,7 +487,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Checkout trusted release validation tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           path: .release-validation-tooling
@@ -521,7 +521,7 @@ jobs:
           echo "attempt=$run_attempt" >> "$GITHUB_OUTPUT"
 
       - name: Setup supported Node runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
@@ -1043,7 +1043,7 @@ jobs:
 
       - name: Download focused release evidence
         if: ${{ inputs.release_evidence_mode == 'authorized-beta-focused-v1' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           name: authorized-beta-focused-v1-${{ inputs.focused_release_evidence_run_id }}-${{ steps.focused_run.outputs.attempt }}
           path: ${{ runner.temp }}/authorized-beta-focused-evidence
@@ -1181,7 +1181,7 @@ jobs:
           (Path(env["RUNNER_TEMP"]) / "openclaw-release-children" / "dispatch.json").write_text(json.dumps(record) + "\n")
           PYTHON
       - name: Upload exact release child dispatch record
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: openclaw-release-children-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/openclaw-release-children/dispatch.json
@@ -1205,7 +1205,7 @@ jobs:
       workflow_ref: ${{ steps.dispatch.outputs.workflow_ref }}
     steps:
       - name: Checkout trusted native qualification tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           path: .release-harness
@@ -1251,7 +1251,7 @@ jobs:
           wait_for_run ci.yml "${run_id}" "${PARENT_WORKFLOW_SHA}" "" false
 
       - name: Setup supported Node runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
@@ -1298,7 +1298,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout trusted Android approval tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           path: .release-harness
@@ -1307,7 +1307,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup supported Node runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
@@ -1359,12 +1359,12 @@ jobs:
           NODE
 
       - name: Attest Android release approval
-        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        uses: actions/attest@v4.2.2
         with:
           subject-path: ${{ runner.temp }}/android-release-approval/approval.json
 
       - name: Upload Android release approval
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: android-release-approval-${{ github.run_id }}
           path: ${{ runner.temp }}/android-release-approval/approval.json
@@ -1441,14 +1441,14 @@ jobs:
     environment: npm-release
     steps:
       - name: Checkout release SHA
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.resolve_release_target.outputs.sha }}
           fetch-depth: 1
           persist-credentials: false
 
       - name: Checkout trusted release tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
           path: .release-harness
@@ -1457,7 +1457,7 @@ jobs:
 
       - name: Download focused release evidence
         if: ${{ inputs.publish_openclaw_npm && inputs.release_evidence_mode == 'authorized-beta-focused-v1' }}
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           name: authorized-beta-focused-v1-${{ inputs.focused_release_evidence_run_id }}-${{ needs.resolve_release_target.outputs.focused_release_evidence_run_attempt }}
           path: ${{ runner.temp }}/authorized-beta-focused-evidence
@@ -1467,7 +1467,7 @@ jobs:
 
       - name: Setup supported Node runtime
         if: ${{ always() }}
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
@@ -1565,12 +1565,12 @@ jobs:
 
       - name: Attest release approval receipt
         id: attest_receipt
-        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        uses: actions/attest@v4.2.2
         with:
           subject-path: ${{ runner.temp }}/openclaw-release-approval/approval.json
 
       - name: Upload release approval receipt
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ steps.approval_receipt.outputs.artifact_name }}
           path: ${{ runner.temp }}/openclaw-release-approval/approval.json
@@ -1593,7 +1593,7 @@ jobs:
 
       - name: Upload fast-track publication evidence
         if: inputs.fast_track_request != ''
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: openclaw-release-fast-track-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/fast-track-evidence/
@@ -1625,7 +1625,7 @@ jobs:
 
       - name: Upload ClawHub recovery request
         if: inputs.release_profile == 'clawhub-only' && inputs.original_clawhub_run_id != ''
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: openclaw-clawhub-recovery-request-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/clawhub-recovery-request/dispatch.json
@@ -1648,13 +1648,13 @@ jobs:
         id: windows_attestation
         if: ${{ steps.windows_approval.outcome == 'success' }}
         continue-on-error: true
-        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        uses: actions/attest@v4.2.2
         with:
           subject-path: ${{ runner.temp }}/windows-release-approval/approval.json
       - name: Upload Windows release approval
         if: ${{ steps.windows_attestation.outcome == 'success' }}
         continue-on-error: true
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: windows-release-approval-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/windows-release-approval/approval.json
@@ -1732,7 +1732,7 @@ jobs:
       - name: Retain detached ClawHub dispatch receipt
         if: ${{ always() && inputs.release_profile != 'clawhub-only' && !inputs.defer_clawhub && inputs.npm_dist_tag != 'extended-stable' }}
         continue-on-error: true
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: clawhub-detached-dispatch-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/clawhub-detached-dispatch.json
@@ -1864,13 +1864,13 @@ jobs:
 
       - name: Attest ClawHub bootstrap approval
         if: ${{ inputs.release_profile == 'clawhub-only' && steps.clawhub_plan.outputs.bootstrap_should_dispatch == 'true' }}
-        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        uses: actions/attest@v4.2.2
         with:
           subject-path: ${{ runner.temp }}/clawhub-bootstrap-approval/approval.json
 
       - name: Upload ClawHub bootstrap approval
         if: ${{ inputs.release_profile == 'clawhub-only' && steps.clawhub_plan.outputs.bootstrap_should_dispatch == 'true' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: clawhub-bootstrap-approval-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/clawhub-bootstrap-approval/approval.json
@@ -1924,13 +1924,13 @@ jobs:
 
       - name: Attest stable npm bootstrap approval
         if: ${{ inputs.release_profile != 'clawhub-only' && inputs.npm_dist_tag == 'latest' && inputs.release_evidence_mode == 'full-release-validation' && (needs.resolve_release_target.outputs.release_profile == 'stable' || needs.resolve_release_target.outputs.release_profile == 'full') }}
-        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        uses: actions/attest@v4.2.2
         with:
           subject-path: ${{ runner.temp }}/npm-stable-bootstrap-approval/approval.json
 
       - name: Upload stable npm bootstrap approval
         if: ${{ inputs.release_profile != 'clawhub-only' && inputs.npm_dist_tag == 'latest' && inputs.release_evidence_mode == 'full-release-validation' && (needs.resolve_release_target.outputs.release_profile == 'stable' || needs.resolve_release_target.outputs.release_profile == 'full') }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: npm-stable-bootstrap-approval-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/npm-stable-bootstrap-approval/approval.json
@@ -2182,7 +2182,7 @@ jobs:
           NODE
 
       - name: Upload exact release child dispatch record
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: openclaw-release-children-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/openclaw-release-children/dispatch.json
@@ -2210,7 +2210,7 @@ jobs:
       - name: Upload original-byte ClawHub parent authorization
         id: original_clawhub_receipt
         if: inputs.release_profile == 'clawhub-only' && inputs.original_clawhub_run_id != '' && steps.children.outputs.plugin_clawhub_run_id != ''
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ steps.original_clawhub_authorization.outputs.artifact_name }}
           path: ${{ runner.temp }}/clawhub-parent-authorization/authorization.json
@@ -2325,7 +2325,7 @@ jobs:
         id: ledger_token
         if: ${{ !cancelled() && inputs.publish_openclaw_npm && inputs.npm_dist_tag == 'latest' && steps.core_start.outcome == 'success' }}
         continue-on-error: true
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
+        uses: actions/create-github-app-token@v3.3.0
         with:
           app-id: "2729701"
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
@@ -2349,7 +2349,7 @@ jobs:
       - name: Upload immutable ClawHub parent authorization
         id: clawhub_receipt
         if: ${{ inputs.release_profile == 'clawhub-only' && inputs.original_clawhub_run_id == '' && steps.children.outputs.plugin_clawhub_run_id != '' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ steps.clawhub_authorization.outputs.artifact_name }}
           path: ${{ runner.temp }}/clawhub-parent-authorization/authorization.json
@@ -2558,7 +2558,7 @@ jobs:
       - name: Upload postpublish diagnostics
         if: ${{ always() && inputs.release_profile != 'clawhub-only' }}
         continue-on-error: true
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: openclaw-release-postpublish-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/openclaw-release-postpublish-evidence/release-postpublish-diagnostics.json
@@ -2576,7 +2576,7 @@ jobs:
 
       - name: Upload postpublish evidence
         if: ${{ always() && inputs.publish_openclaw_npm && (steps.complete.outcome == 'success' || steps.complete.outputs.postpublish_evidence_ready == 'true') }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: openclaw-release-postpublish-evidence-${{ inputs.tag }}
           path: ${{ runner.temp }}/openclaw-release-postpublish-evidence/release-postpublish-evidence.json
@@ -2610,18 +2610,18 @@ jobs:
       contents: read
     steps:
       - name: Checkout trusted notification tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           fetch-depth: 1
           persist-credentials: false
           sparse-checkout: scripts
       - name: Setup trusted Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
       - name: Download verified publication tarballs
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           name: ${{ needs.resolve_release_target.outputs.preflight_artifact_name }}
           path: preflight-tarball
@@ -2643,7 +2643,7 @@ jobs:
           done < <(jq -r '(.corePackageTarballs // [])[] | select(.packageName == "@openclaw/gateway-protocol") | [.packageName, .tarballName] | @tsv' "$manifest")
       - name: Create Windows publication notification token
         id: notification_token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
+        uses: actions/create-github-app-token@v3.3.0
         with:
           client-id: Iv23liOECG0slfuhz093
           private-key: ${{ secrets.CLAWSWEEPER_APP_PRIVATE_KEY }}
@@ -2671,7 +2671,7 @@ jobs:
       contents: read
     steps:
       - name: Setup supported Node runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
@@ -2795,7 +2795,7 @@ jobs:
       newly_published: ${{ steps.finalize.outputs.newly_published }}
     steps: &finalize_github_release_steps
       - name: Checkout trusted updater publication tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           sparse-checkout: scripts
@@ -2803,7 +2803,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup supported Node runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
@@ -2888,7 +2888,7 @@ jobs:
 
       - name: Retain Linux updater continuity evidence
         if: ${{ always() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: linux-updater-continuity-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
           path: |
@@ -2966,7 +2966,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout trusted Discord sender
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           sparse-checkout: /scripts/post-tideclaw-discord-message.sh
@@ -3003,7 +3003,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout trusted Linux dispatch tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           sparse-checkout: scripts
@@ -3011,7 +3011,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup supported Node runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
@@ -3035,7 +3035,7 @@ jobs:
           echo "- Legacy Linux bridge: degraded; dispatch acceptance is not mirror success." >> "$GITHUB_STEP_SUMMARY"
       - name: Retain Linux mirror dispatch evidence
         if: ${{ always() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: linux-mirror-dispatch-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/linux-mirror-dispatch.json
@@ -3054,7 +3054,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout trusted Linux dispatch tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           sparse-checkout: scripts
@@ -3062,14 +3062,14 @@ jobs:
           persist-credentials: false
 
       - name: Setup supported Node runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
 
       - name: Create Linux release request token
         id: linux_request_token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
+        uses: actions/create-github-app-token@v3.3.0
         with:
           app-id: "2729701"
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
@@ -3098,7 +3098,7 @@ jobs:
 
       - name: Retain Linux request evidence
         if: ${{ always() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: linux-release-dispatch-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/linux-dispatch.json
@@ -3116,19 +3116,19 @@ jobs:
       contents: read
     steps:
       - name: Checkout trusted Gateway release request tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           sparse-checkout: scripts
           persist-credentials: false
       - name: Setup supported Node runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
       - name: Create Gateway release request token
         id: gateway_request_token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
+        uses: actions/create-github-app-token@v3.3.0
         with:
           app-id: "2729701"
           private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
@@ -3145,7 +3145,7 @@ jobs:
         run: node scripts/windows-gateway-release.mjs request
       - name: Retain Gateway release dispatch evidence
         if: ${{ always() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: windows-gateway-release-dispatch-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/windows-gateway-release.json
@@ -3165,7 +3165,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout trusted Windows dispatch tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           sparse-checkout: scripts
@@ -3206,7 +3206,7 @@ jobs:
 
       - name: Upload Windows dispatch evidence
         if: ${{ always() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: windows-release-dispatch-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/windows-dispatch.json
@@ -3223,14 +3223,14 @@ jobs:
       contents: read
     steps:
       - name: Checkout trusted cleanup tooling
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           sparse-checkout: scripts
           persist-credentials: false
 
       - name: Setup supported Node runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           package-manager-cache: false
@@ -3239,7 +3239,7 @@ jobs:
         id: recovery_manifest
         if: ${{ needs.publish.outputs.clawhub_run_id != '' && needs.publish.outputs.clawhub_receipt != 'success' }}
         continue-on-error: true
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           name: openclaw-clawhub-recovery-manifest-${{ needs.publish.outputs.clawhub_run_id }}-1
           path: ${{ runner.temp }}/clawhub-recovery-manifest
@@ -3276,7 +3276,7 @@ jobs:
 
       - name: Upload sealed cleanup evidence
         id: cleanup_evidence
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: clawhub-cleanup-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: |

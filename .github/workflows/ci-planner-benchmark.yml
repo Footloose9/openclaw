@@ -72,7 +72,7 @@ jobs:
           fi
 
       - name: Checkout exact PR head
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           path: harness
@@ -81,7 +81,7 @@ jobs:
           submodules: false
 
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: "24.22.1"
           package-manager-cache: false
@@ -187,7 +187,7 @@ jobs:
           printf 'workload=%s\nworkload_sha=%s\ncase=%s\nrepetitions=%s\n' "$WORKLOAD" "$WORKLOAD_SHA" "$BENCHMARK_CASE" "$REPETITIONS" >> "$GITHUB_OUTPUT"
 
       - name: Checkout measurement harness
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
           path: harness
@@ -197,7 +197,7 @@ jobs:
 
       - name: Checkout historical planner workload
         if: ${{ steps.selection.outputs.workload == 'historical' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           repository: openclaw/openclaw
           ref: 79f5aeb133830a1db60b55cff3cf7a617086aa07
@@ -208,7 +208,7 @@ jobs:
 
       - name: Checkout reviewed planner workload
         if: ${{ steps.selection.outputs.workload == 'reviewed' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           repository: openclaw/openclaw
           ref: ba284782cf1705d7e5f1f085b9cdefbb55932af6
@@ -219,7 +219,7 @@ jobs:
 
       - name: Checkout December planner workload
         if: ${{ steps.selection.outputs.workload == 'december-reviewed' }}
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           repository: openclaw/openclaw
           ref: 1b3297c99cd5eb1710aa00fcf0bf9641c5997068
@@ -229,7 +229,7 @@ jobs:
           submodules: false
 
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: "24.22.1"
           package-manager-cache: false
@@ -316,7 +316,7 @@ jobs:
 
       - name: Upload bounded report, including failed flows
         if: always() && steps.report.outcome == 'success'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ci-planner-benchmark-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/ci-planner-benchmark.json

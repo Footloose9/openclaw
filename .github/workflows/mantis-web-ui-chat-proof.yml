@@ -52,7 +52,7 @@ jobs:
     steps:
       - name: Require maintainer-level repository access
         id: permission
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@v9.0.0
         env:
           REQUEST_ID: ${{ inputs.request_id }}
         with:
@@ -101,7 +101,7 @@ jobs:
       candidate_revision: ${{ steps.validate.outputs.candidate-revision }}
     steps:
       - name: Checkout harness ref
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -131,7 +131,7 @@ jobs:
       proof_status: ${{ steps.build_evidence.outputs.proof_status }}
     steps:
       - name: Checkout harness ref
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -223,7 +223,7 @@ jobs:
 
       - name: Upload Mantis web UI chat artifacts
         if: ${{ always() && steps.prepare_evidence.outputs.output_dir != '' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ steps.prepare_evidence.outputs.artifact_name }}
           path: ${{ steps.prepare_evidence.outputs.output_dir }}
@@ -237,7 +237,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Require an exact same-repository PR request
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+        uses: actions/github-script@v9.0.0
         env:
           REQUEST_ID: ${{ inputs.request_id }}
           TARGET_PR: ${{ inputs.pr_number }}
@@ -261,12 +261,12 @@ jobs:
               throw new Error("Request proof requires the exact head of an open same-repository PR.");
             }
       - name: Checkout workflow admission helper
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
       - name: Setup supported Node runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: "24.24.0"
           package-manager-cache: false
@@ -285,7 +285,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout trusted harness
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
@@ -321,7 +321,7 @@ jobs:
         run: node scripts/mantis/telegram-proof-storage.mts cleanup
       - name: Upload independently captured observations
         if: ${{ success() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: mantis-request-web-ui-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -340,7 +340,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout trusted finalizer
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
@@ -358,7 +358,7 @@ jobs:
           CANDIDATE_SHA: ${{ needs.validate_candidate.outputs.candidate_revision }}
         run: node scripts/mantis/finalize-request-proof.mts
       - name: Upload request receipt separately
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: mantis-request-receipt-${{ github.run_id }}-${{ github.run_attempt }}
           path: .artifacts/mantis-request-finalizer/receipt.json
@@ -373,19 +373,19 @@ jobs:
     environment: qa-live-shared
     steps:
       - name: Checkout harness ref
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
       - name: Download Mantis web UI chat artifacts
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           name: ${{ needs.run_web_ui_chat.outputs.artifact_name }}
           path: .artifacts/qa-e2e/mantis/web-ui-chat-proof
 
       - name: Create Mantis GitHub App token
         id: mantis_app_token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
+        uses: actions/create-github-app-token@v3.3.0
         with:
           app-id: ${{ secrets.MANTIS_GITHUB_APP_ID }}
           private-key: ${{ secrets.MANTIS_GITHUB_APP_PRIVATE_KEY }}
@@ -395,7 +395,7 @@ jobs:
           permission-pull-requests: write
 
       - name: Setup supported Node runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: "24.24.0"
           package-manager-cache: false

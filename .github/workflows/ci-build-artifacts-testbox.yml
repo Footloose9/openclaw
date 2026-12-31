@@ -86,7 +86,7 @@ jobs:
       expires_at: ${{ steps.budget.outputs.expires_at }}
     steps:
       - name: Checkout admission policy
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           sparse-checkout: scripts/ci-testbox-budget.mjs
           sparse-checkout-cone-mode: false
@@ -136,7 +136,7 @@ jobs:
           fi
 
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: ${{ github.event_name == 'pull_request' && '2' || '1' }}
           persist-credentials: false
@@ -204,7 +204,7 @@ jobs:
 
       - name: Restore dist build cache
         id: dist-cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/restore@v6.1.0
         with:
           path: |
             .artifacts/build-all-cache/
@@ -239,7 +239,7 @@ jobs:
 
       - name: Save dist build cache
         if: steps.setup-node-env.outputs.cache-mode == 'read-write' && steps.dist-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: |
             .artifacts/build-all-cache/
@@ -308,7 +308,7 @@ jobs:
       - name: Run Testbox
         # Temporary local-listener fix: https://github.com/useblacksmith/run-testbox/pull/15
         # Return to useblacksmith/run-testbox after the fix lands upstream.
-        uses: steipete/run-testbox@2b6b1be536ec7f3c73757fedf5460a27ab4856b4
+        uses: steipete/run-testbox@fix/local-ssh-activity
         if: github.event_name == 'workflow_dispatch' && always()
         env:
           FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"

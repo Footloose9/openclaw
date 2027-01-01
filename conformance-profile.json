@@ -1,0 +1,77 @@
+{
+  "schema_version": "agent-conformance-lab.repository-conformance-profile.v1",
+  "repository": {
+    "full_name": "Footloose9/openclaw",
+    "default_branch": "main",
+    "visibility": "public",
+    "role": "owned OpenClaw upstream fork and OpenClaw dogfood source",
+    "publication_status": "proposed",
+    "canonicality": "public-research"
+  },
+  "lineage": {
+    "kind": "fork",
+    "upstream_refs": [],
+    "local_changes_summary": "Federation contract metadata only; domain behavior and runtime code are unchanged. Upstream identity is not asserted by this profile.",
+    "reviewed_commit": "dace3ff718d55ccb9b465edd2bd341d668857e2f"
+  },
+  "license": {
+    "spdx_expression": null,
+    "license_file": "LICENSE",
+    "reuse_status": "declared-unverified",
+    "notes": "The root LICENSE path was observed. This profile intentionally does not assert a specific SPDX expression without a repository-specific license review."
+  },
+  "boundary": {
+    "public_artifacts": [
+      "source code",
+      "public documentation",
+      "sanitized fixtures and reports where declared",
+      "public governance declarations"
+    ],
+    "excluded_material": [
+      "credentials",
+      "private prompts",
+      "private conversations",
+      "wallet material",
+      "unrestricted endpoints",
+      "unreviewed raw traces"
+    ],
+    "private_dependency": false,
+    "side_effect_policy": "manual-opt-in"
+  },
+  "interfaces": [
+    {
+      "name": "OpenClaw package checks",
+      "kind": "cli",
+      "version_or_revision": "repository-defined",
+      "evidence_status": "observed",
+      "notes": "Root package.json declares pnpm run check and pnpm test; the profile does not claim that all optional or live tests are executed by this contract."
+    }
+  ],
+  "evidence": {
+    "classes": [
+      "observed",
+      "reproduced",
+      "derived",
+      "proposed",
+      "unknown"
+    ],
+    "test_commands": [
+      "pnpm install --frozen-lockfile",
+      "pnpm run check",
+      "pnpm test"
+    ],
+    "last_reviewed_commit": "dace3ff718d55ccb9b465edd2bd341d668857e2f",
+    "limitations": [
+      "This is a repository declaration, not external certification.",
+      "Declared commands are contract metadata; this federation contract does not execute them.",
+      "Capabilities remain bounded by the repository revision and declared paths."
+    ]
+  },
+  "governance": {
+    "security_policy": "SECURITY.md",
+    "contributing": "CONTRIBUTING.md",
+    "citation": null,
+    "codeowners": null,
+    "integrity_review": "not-reviewed"
+  }
+}

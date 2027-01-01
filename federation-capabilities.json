@@ -1,0 +1,58 @@
+{
+  "schema_version": "public-integrity.federation-capabilities.v1",
+  "repository": "Footloose9/openclaw",
+  "default_branch": "main",
+  "role": "owned OpenClaw upstream fork and OpenClaw dogfood source",
+  "side_effect_policy": "manual-opt-in",
+  "surfaces": [
+    {
+      "kind": "source",
+      "path": "src",
+      "visibility": "public"
+    },
+    {
+      "kind": "tests",
+      "path": "test",
+      "visibility": "public"
+    },
+    {
+      "kind": "scripts",
+      "path": "scripts",
+      "visibility": "public"
+    },
+    {
+      "kind": "packages",
+      "path": "packages",
+      "visibility": "public"
+    },
+    {
+      "kind": "package",
+      "path": "package.json",
+      "visibility": "public"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "openclaw-check",
+      "kind": "native-ci",
+      "path": "package.json",
+      "command": "pnpm run check",
+      "runtime": "node22+pnpm11",
+      "side_effects": "local-output-only"
+    },
+    {
+      "id": "openclaw-test",
+      "kind": "native-ci",
+      "path": "package.json",
+      "command": "pnpm test",
+      "runtime": "node22+pnpm11",
+      "side_effects": "local-output-only"
+    }
+  ],
+  "dogfood": {
+    "mode": "contract-first",
+    "fixture_policy": "central-synthetic-fixtures",
+    "consumer_selection": "central-federation-manifest",
+    "promotion": "never-implicit"
+  }
+}

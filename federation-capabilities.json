@@ -1,0 +1,40 @@
+{
+  "schema_version": "public-integrity.federation-capabilities.v1",
+  "repository": "Footloose9/openclaw",
+  "default_branch": "main",
+  "role": "owned OpenClaw upstream fork and dogfood source",
+  "side_effect_policy": "manual-opt-in",
+  "surfaces": [
+    {
+      "kind": "source",
+      "path": "src",
+      "visibility": "public"
+    },
+    {
+      "kind": "packages",
+      "path": "packages",
+      "visibility": "public"
+    },
+    {
+      "kind": "tests",
+      "path": "test",
+      "visibility": "public"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "openclaw-tests",
+      "kind": "native-ci",
+      "path": "test",
+      "command": "pnpm test",
+      "runtime": "node/pnpm",
+      "side_effects": "local-output-only"
+    }
+  ],
+  "dogfood": {
+    "mode": "contract-first",
+    "fixture_policy": "central-synthetic-fixtures",
+    "consumer_selection": "central-federation-manifest",
+    "promotion": "never-implicit"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "agent-conformance-lab.repository-conformance-profile.v1",
+  "repository": {
+    "full_name": "Footloose9/openclaw",
+    "default_branch": "main",
+    "visibility": "public",
+    "role": "owned OpenClaw upstream fork and dogfood source",
+    "publication_status": "implemented",
+    "canonicality": "derived"
+  },
+  "lineage": {
+    "kind": "fork",
+    "upstream_refs": [
+      "https://github.com/openclaw/openclaw"
+    ],
+    "local_changes_summary": "Owned public federation declaration added for exact-head contract validation; no promotion authority is implied.",
+    "reviewed_commit": "dace3ff718d55ccb9b465edd2bd341d668857e2f"
+  },
+  "license": {
+    "spdx_expression": null,
+    "license_file": null,
+    "reuse_status": "unknown",
+    "notes": "License qualification remains a separate repository-governance task."
+  },
+  "boundary": {
+    "public_artifacts": [
+      "source declarations",
+      "synthetic fixtures",
+      "scoped reports"
+    ],
+    "excluded_material": [
+      "credentials",
+      "private prompts",
+      "private conversations",
+      "wallet material",
+      "unrestricted endpoints",
+      "private raw traces"
+    ],
+    "private_dependency": false,
+    "side_effect_policy": "manual-opt-in"
+  },
+  "interfaces": [
+    {
+      "name": "owned OpenClaw upstream fork and dogfood source",
+      "kind": "other",
+      "version_or_revision": "repository-defined",
+      "evidence_status": "observed",
+      "notes": "This is a declaration of an owned public surface, not a certification."
+    }
+  ],
+  "evidence": {
+    "classes": [
+      "observed",
+      "proposed"
+    ],
+    "test_commands": [
+      "git diff --check"
+    ],
+    "last_reviewed_commit": "dace3ff718d55ccb9b465edd2bd341d668857e2f",
+    "limitations": [
+      "The profile records declaration integrity only.",
+      "Capability commands remain contract-only until separately qualified."
+    ]
+  },
+  "governance": {
+    "security_policy": null,
+    "contributing": null,
+    "citation": null,
+    "codeowners": null,
+    "integrity_review": "not-reviewed"
+  }
+}
